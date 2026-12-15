@@ -42,7 +42,7 @@ body.only-new .new{border:0;padding:0}
 @keyframes flash{0%,60%{background:#ffd76a}}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;max-height:70vh;overflow:auto;background:var(--panel);border-top:2px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:1rem;font:15px/1.7 sans-serif;display:none}
 #sheet.open{display:block}
-@media (min-width:900px){#sheet{left:auto;right:1rem;bottom:1rem;width:440px;border:2px solid var(--line);border-radius:8px;max-height:80vh}}
+@media (min-width:900px){#sheet{left:auto;right:1rem;bottom:1rem;width:440px;border:2px solid var(--line);border-radius:8px;max-height:80vh}#sheet.left{left:1rem;right:auto}}
 #sheet .x{float:right}
 #sheet blockquote{margin:.3rem 0 .8rem;padding:.4rem .7rem;border-left:3px solid var(--a);background:#f4eee2;font-family:"Noto Serif TC",serif}
 #sheet .side{font-size:12px;color:var(--muted)}
@@ -60,6 +60,13 @@ body.only-new .new{border:0;padding:0}
 .ov .item{cursor:pointer;padding:.3rem 0;border-top:1px dotted var(--line)}
 .ov .item:hover{background:#f4eee2}
 .ov .q{font-family:"Noto Serif TC",serif;color:#555;font-size:13px}
+.diff{font-family:"Noto Serif TC",serif;background:#fff;border:1px solid var(--line);border-radius:4px;padding:.4rem .7rem;margin:.4rem 0;white-space:pre-wrap}
+.diff del{background:#f8d9d4;color:#8c2f22;text-decoration:line-through}
+.diff ins{background:#d5ecd3;color:#1f5a2a;text-decoration:none}
+.diff .k{display:block;font:12px sans-serif;color:var(--muted)}
+.c .note{font-size:13px;color:#4c7a4c}
+.jump{font-size:12px;padding:.1rem .5rem;margin:.1rem .3rem .1rem 0}
+.tabs button{margin:.3rem .3rem .3rem 0}
 .hint{font:13px sans-serif;color:var(--muted);text-align:center;margin:.5rem}
 </style></head>
 <body>
@@ -18930,11 +18937,12 @@ pick.onchange=()=>showCh(pick.value);
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showCh(secs[secs.findIndex(s=>!s.hidden)+ +b.dataset.go].dataset.ch));
 addEventListener('hashchange',()=>showCh(decodeURIComponent(location.hash.slice(1))));
 showCh(decodeURIComponent(location.hash.slice(1))||localStorage.getItem('tianshi-cmp-ch'),false);
-document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{
+function setMode(m){
  document.body.classList.remove('only-orig','only-new');
- if(b.dataset.m)document.body.classList.add(b.dataset.m);
- document.querySelectorAll('.modes button').forEach(x=>x.classList.toggle('on',x===b));
-});
+ if(m)document.body.classList.add(m);
+ document.querySelectorAll('.modes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
+}
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 const CFG={"url": "https://qgqtqnnthwxbzesnjeoa.supabase.co", "key": "sb_publishable_8EAR0ag_rYLMcuvz2Cwg0A_bzuvKm49", "page": "compare"};
 if(CFG)(function(){
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -18950,13 +18958,50 @@ async function rpc(fn,args){
   return j;
 }
 const spanOf=(ch,a)=>document.querySelector(`section[data-ch="${CSS.escape(ch)}"] .s[data-a="${CSS.escape(a)}"]`);
+// 意見現在落在哪一句：原句還在就用原句；改掉了就用處理時記下的新位置；新位置也變了，就找改後文字裡還在的那一句。
+function locate(c){
+  let el=spanOf(c.chapter,c.anchor); if(el)return el;
+  if(c.resolved_anchor&&(el=spanOf(c.chapter,c.resolved_anchor)))return el;
+  if(!c.resolved_new)return null;
+  return [...document.querySelectorAll(`section[data-ch="${CSS.escape(c.chapter)}"] .${c.side} .s`)]
+    .find(s=>{const t=textOf(s).trim();return t.length>5&&c.resolved_new.includes(t)})||null;
+}
+// 電腦版面板放在句子的另一邊，才不會蓋住：看直白版（右欄）時面板在左
+const dock=side=>sheet.classList.toggle('left',side==='new');
+function jump(c){
+  const el=locate(c); if(!el)return;
+  dock(c.side);
+  showCh(c.chapter,false);
+  if(document.body.classList.contains('only-orig')&&c.side==='new'||document.body.classList.contains('only-new')&&c.side==='orig')setMode('');
+  if(innerWidth<900)closeSheet();
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1700);
+}
+// 逐字 diff；夾在兩處改動中間、不到三個字的相同片段併進改動，中文才不會碎成一字一段
+function diffHTML(a,b){
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ops=[]; const push=(k,ch)=>{const t=ops[ops.length-1]; t&&t[0]===k?t[1]+=ch:ops.push([k,ch])};
+  let i=0,j=0;
+  while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){push('=',a[i]);i++;j++}else if(j>=m||i<n&&L[i+1][j]>=L[i][j+1])push('-',a[i++]);else push('+',b[j++])}
+  const out=[]; let del='',ins='';
+  const flush=()=>{ // 刪與增頭尾相同的字不算改動
+    let p=0,s=0; while(p<del.length&&p<ins.length&&del[p]===ins[p])p++;
+    while(s<del.length-p&&s<ins.length-p&&del[del.length-1-s]===ins[ins.length-1-s])s++;
+    const d=del.slice(p,del.length-s),i=ins.slice(p,ins.length-s);
+    out.push(esc(del.slice(0,p)),d&&`<del>${esc(d)}</del>`,i&&`<ins>${esc(i)}</ins>`,esc(del.slice(del.length-s)));del=ins=''};
+  ops.forEach(([k,t],x)=>{
+    if(k==='-')del+=t; else if(k==='+')ins+=t;
+    else if(t.length<3&&x>0&&x<ops.length-1){del+=t;ins+=t} else {flush();out.push(esc(t))}
+  });
+  flush(); return out.join('');
+}
 function paint(){
   document.querySelectorAll('.s.has').forEach(s=>{s.classList.remove('has','alldone');s.querySelector('.n')?.remove()});
-  const by={};
-  comments.forEach(c=>{(by[c.chapter+'|'+c.anchor]??=[]).push(c)});
-  for(const k in by){
-    const [ch,a]=k.split('|'), el=spanOf(ch,a); if(!el)continue;
-    const list=by[k]; el.classList.add('has'); el.classList.toggle('alldone',list.every(c=>c.status==='done'));
+  const by=new Map();
+  comments.forEach(c=>{const el=locate(c); if(el)by.set(el,[...(by.get(el)||[]),c])});
+  for(const [el,list] of by){
+    el.classList.add('has'); el.classList.toggle('alldone',list.every(c=>c.status==='done'));
     const n=document.createElement('span'); n.className='n'; n.textContent=list.length; el.appendChild(n);
   }
   const open=comments.filter(c=>c.status==='open').length;
@@ -18967,7 +19012,7 @@ function textOf(el){return [...el.childNodes].filter(n=>n.nodeType===3).map(n=>n
 function when(t){const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 function cHTML(c){
   return `<div class="c ${c.status}" data-id="${c.id}"><span class="who">${esc(c.author)}</span><span class="when">${when(c.created_at)}</span>${c.status==='done'?'<span class="tag">已處理</span>':''}
-  <div class="body">${esc(c.body)}</div>${isAdmin?`<div class="tools"><button data-act="${c.status==='done'?'open':'done'}">${c.status==='done'?'重新打開':'標已處理'}</button><button data-act="del">刪除</button></div>`:''}</div>`;
+  <div class="body">${esc(c.body)}</div>${c.status==='done'&&c.resolved_note?`<div class="note">處理：${esc(c.resolved_note)}</div>`:''}${c.status==='done'&&c.resolved_new!=null&&c.resolved_old!=null?`<div class="diff"><span class="k">改了什麼（紅＝刪掉，綠＝新增）</span>${diffHTML(c.resolved_old,c.resolved_new)}</div>`:''}${isAdmin?`<div class="tools"><button data-act="${c.status==='done'?'open':'done'}">${c.status==='done'?'重新打開':'標已處理'}</button><button data-act="del">刪除</button></div>`:''}</div>`;
 }
 function closeSheet(){sheet.classList.remove('open');selEl?.classList.remove('sel');selEl=null}
 function bindTools(after){
@@ -18981,10 +19026,10 @@ function bindTools(after){
   });
 }
 function openFor(el){
-  selEl?.classList.remove('sel'); selEl=el; el.classList.add('sel');
+  selEl?.classList.remove('sel'); selEl=el; el.classList.add('sel'); dock(el.dataset.a.split('-')[0]);
   const ch=el.closest('section').dataset.ch, a=el.dataset.a, side=a.startsWith('new')?'直白版':'原稿';
   const title=el.closest('section').querySelector('h2').textContent;
-  const list=comments.filter(c=>c.chapter===ch&&c.anchor===a);
+  const list=comments.filter(c=>locate(c)===el);
   sheet.innerHTML=`<button class="x">關閉</button><div class="side">${esc(title)}・${side}</div>
   <blockquote>${esc(textOf(el))}</blockquote>${list.map(cHTML).join('')}
   <label>你的意見</label><textarea id="rv-body" placeholder="哪裡看不懂、哪裡怪、想怎麼改……"></textarea>
@@ -19001,25 +19046,22 @@ function openFor(el){
     }catch(e){$('#rv-err').textContent=e.message;$('#rv-send').disabled=false}
   };
 }
-function overview(onlyOpen=true){
-  const list=comments.filter(c=>!onlyOpen||c.status==='open');
+function overview(f='open'){
+  const list=comments.filter(c=>f==='all'||c.status===f), cnt=s=>comments.filter(c=>c.status===s).length;
   const groups={}; list.forEach(c=>(groups[c.chapter]??=[]).push(c));
   const titles={}; document.querySelectorAll('section').forEach(s=>titles[s.dataset.ch]=s.querySelector('h2').textContent);
-  let h=`<button class="x">關閉</button><b>意見總覽</b> <button id="ov-f">${onlyOpen?'顯示全部':'只看未處理'}</button><div class="ov">`;
+  let h=`<button class="x">關閉</button><b>意見總覽</b><div class="tabs">${[['open',`未處理 ${cnt('open')}`],['done',`已處理 ${cnt('done')}`],['all',`全部 ${comments.length}`]].map(([k,t])=>`<button data-f="${k}" class="${k===f?'on':''}">${t}</button>`).join('')}</div><div class="ov">`;
   for(const ch in groups){
     h+=`<h4>${esc(titles[ch]||ch)}</h4>`;
-    groups[ch].forEach(c=>{const lost=!spanOf(c.chapter,c.anchor);
-      h+=`<div class="item" data-ch="${esc(c.chapter)}" data-a="${esc(c.anchor)}"><div class="q">${c.side==='new'?'直白版':'原稿'}｜${esc(c.quote)}${lost?'（原句已改動，找不到位置）':''}</div>${cHTML(c)}</div>`});
+    groups[ch].forEach(c=>{const el=locate(c), moved=el&&!spanOf(c.chapter,c.anchor);
+      h+=`<div class="item" data-i="${c.id}"><div class="q">${c.side==='new'?'直白版':'原稿'}｜${esc(c.quote)}</div>${el?`<button class="jump">${moved?'跳到改過的句子':'跳到這一句'}</button>`:'<span class="side">原句已改動，找不到位置</span>'}${cHTML(c)}</div>`});
   }
   if(!list.length)h+='<p>目前沒有意見。</p>';
-  sheet.innerHTML=h+'</div>'; sheet.classList.add('open');
+  sheet.innerHTML=h+'</div>'; dock('new'); sheet.classList.add('open');
   sheet.querySelector('.x').onclick=closeSheet;
-  $('#ov-f').onclick=()=>overview(!onlyOpen);
-  bindTools(()=>overview(onlyOpen));
-  sheet.querySelectorAll('.item .q').forEach(q=>q.onclick=()=>{
-    const it=q.closest('.item'), el=spanOf(it.dataset.ch,it.dataset.a); if(!el)return;
-    closeSheet(); showCh(it.dataset.ch,false); el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1700);
-  });
+  sheet.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>overview(b.dataset.f));
+  bindTools(()=>overview(f));
+  sheet.querySelectorAll('.item').forEach(it=>it.querySelectorAll('.q,.jump').forEach(x=>x.onclick=()=>jump(comments.find(c=>c.id===+it.dataset.i))));
 }
 function login(msg=''){
   sheet.innerHTML=`<button class="x">關閉</button><b>開始審稿</b>
@@ -19046,7 +19088,7 @@ $('#rv-toggle').onclick=()=>{
   if(document.body.classList.contains('review')){document.body.classList.remove('review');$('#rv-toggle').textContent='開始審稿';$('#rv-toggle').classList.remove('on');$('#rv-hint').hidden=true;closeSheet()}
   else if(LS.get('name')&&LS.get('pass'))start().catch(e=>login(e.message)); else login();
 };
-$('#rv-ov').onclick=()=>overview(true);
+$('#rv-ov').onclick=()=>overview(comments.some(c=>c.status==='open')?'open':'done');
 document.querySelector('main').addEventListener('click',e=>{
   if(!document.body.classList.contains('review'))return;
   const el=e.target.closest('.s'); if(el)openFor(el);
