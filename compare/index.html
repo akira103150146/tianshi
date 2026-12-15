@@ -64,7 +64,12 @@ body.only-new .new{border:0;padding:0}
 .diff del{background:#f8d9d4;color:#8c2f22;text-decoration:line-through}
 .diff ins{background:#d5ecd3;color:#1f5a2a;text-decoration:none}
 .diff .k{display:block;font:12px sans-serif;color:var(--muted)}
-.c .note{font-size:13px;color:#4c7a4c}
+.c>.tag{float:right;color:#b06a1c}.c.done>.tag{color:#6b9a6b}
+.replies{margin-left:.6rem;padding-left:.8rem;border-left:2px solid var(--line)}
+.m{padding:.35rem 0}
+.m.fix .who{color:#4c7a4c}
+.mini{font-size:11px;padding:0 .35rem;color:var(--muted)}
+.rbox textarea{min-height:4em!important}
 .jump{font-size:12px;padding:.1rem .5rem;margin:.1rem .3rem .1rem 0}
 .tabs button{margin:.3rem .3rem .3rem 0}
 .hint{font:13px sans-serif;color:var(--muted);text-align:center;margin:.5rem}
@@ -18947,7 +18952,7 @@ const CFG={"url": "https://qgqtqnnthwxbzesnjeoa.supabase.co", "key": "sb_publish
 if(CFG)(function(){
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS={get:k=>localStorage.getItem('tianshi-rv-'+k)||'',set:(k,v)=>localStorage.setItem('tianshi-rv-'+k,v)};
-const sheet=$('#sheet'); let comments=[], isAdmin=false, selEl=null;
+const sheet=$('#sheet'); let comments=[], threads=[], isAdmin=false, selEl=null;
 $('#rv').hidden=false;
 async function rpc(fn,args){
   const h={'apikey':CFG.key,'Content-Type':'application/json'};
@@ -18958,13 +18963,14 @@ async function rpc(fn,args){
   return j;
 }
 const spanOf=(ch,a)=>document.querySelector(`section[data-ch="${CSS.escape(ch)}"] .s[data-a="${CSS.escape(a)}"]`);
-// 意見現在落在哪一句：原句還在就用原句；改掉了就用處理時記下的新位置；新位置也變了，就找改後文字裡還在的那一句。
+// 討論串現在落在哪一句：從最近一次修改的新位置往回找，都沒有再看原句，最後找改後文字裡還在的那一句。
 function locate(c){
-  let el=spanOf(c.chapter,c.anchor); if(el)return el;
-  if(c.resolved_anchor&&(el=spanOf(c.chapter,c.resolved_anchor)))return el;
-  if(!c.resolved_new)return null;
-  return [...document.querySelectorAll(`section[data-ch="${CSS.escape(c.chapter)}"] .${c.side} .s`)]
-    .find(s=>{const t=textOf(s).trim();return t.length>5&&c.resolved_new.includes(t)})||null;
+  const fixes=c.items.filter(x=>x.resolved_anchor||x.resolved_new).reverse();
+  for(const f of fixes){const el=f.resolved_anchor&&spanOf(c.chapter,f.resolved_anchor); if(el)return el}
+  const el=spanOf(c.chapter,c.anchor); if(el)return el;
+  const spans=fixes.length?[...document.querySelectorAll(`section[data-ch="${CSS.escape(c.chapter)}"] .${c.side} .s`)]:[];
+  for(const f of fixes){const hit=f.resolved_new&&spans.find(s=>{const t=textOf(s).trim();return t.length>5&&f.resolved_new.includes(t)}); if(hit)return hit}
+  return null;
 }
 // 電腦版面板放在句子的另一邊，才不會蓋住：看直白版（右欄）時面板在左
 const dock=side=>sheet.classList.toggle('left',side==='new');
@@ -18999,27 +19005,47 @@ function diffHTML(a,b){
 function paint(){
   document.querySelectorAll('.s.has').forEach(s=>{s.classList.remove('has','alldone');s.querySelector('.n')?.remove()});
   const by=new Map();
-  comments.forEach(c=>{const el=locate(c); if(el)by.set(el,[...(by.get(el)||[]),c])});
+  threads.forEach(c=>{const el=locate(c); if(el)by.set(el,[...(by.get(el)||[]),c])});
   for(const [el,list] of by){
     el.classList.add('has'); el.classList.toggle('alldone',list.every(c=>c.status==='done'));
-    const n=document.createElement('span'); n.className='n'; n.textContent=list.length; el.appendChild(n);
+    const n=document.createElement('span'); n.className='n'; n.textContent=list.reduce((k,c)=>k+1+c.items.length,0); el.appendChild(n);
   }
-  const open=comments.filter(c=>c.status==='open').length;
-  $('#rv-ov').textContent=`意見總覽（${open} 未處理／${comments.length}）`;
+  const open=threads.filter(c=>c.status==='open').length;
+  $('#rv-ov').textContent=`意見總覽（${open} 未處理／${threads.length}）`;
 }
-async function load(){comments=await rpc('review_list',{p_pass:LS.get('pass'),p_page:CFG.page})||[];paint()}
+async function load(){comments=await rpc('review_list',{p_pass:LS.get('pass'),p_page:CFG.page})||[];
+  threads=comments.filter(c=>!c.parent_id).map(c=>({...c,items:comments.filter(x=>x.parent_id===c.id)}));paint()}
 function textOf(el){return [...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')}
 function when(t){const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function msgHTML(c){
+  const fix=c.resolved_new!=null&&c.resolved_old!=null;
+  return `<div class="m${fix?' fix':''}" data-id="${c.id}"><span class="who">${esc(c.author)}</span><span class="when">${when(c.created_at)}</span>${isAdmin&&c.parent_id?' <button class="mini" data-act="del">刪除</button>':''}
+  ${c.body?`<div class="body">${esc(c.body)}</div>`:''}${fix?`<div class="diff"><span class="k">紅＝刪掉，綠＝新增</span>${diffHTML(c.resolved_old,c.resolved_new)}</div>`:''}</div>`;
+}
 function cHTML(c){
-  return `<div class="c ${c.status}" data-id="${c.id}"><span class="who">${esc(c.author)}</span><span class="when">${when(c.created_at)}</span>${c.status==='done'?'<span class="tag">已處理</span>':''}
-  <div class="body">${esc(c.body)}</div>${c.status==='done'&&c.resolved_note?`<div class="note">處理：${esc(c.resolved_note)}</div>`:''}${c.status==='done'&&c.resolved_new!=null&&c.resolved_old!=null?`<div class="diff"><span class="k">改了什麼（紅＝刪掉，綠＝新增）</span>${diffHTML(c.resolved_old,c.resolved_new)}</div>`:''}${isAdmin?`<div class="tools"><button data-act="${c.status==='done'?'open':'done'}">${c.status==='done'?'重新打開':'標已處理'}</button><button data-act="del">刪除</button></div>`:''}</div>`;
+  const done=c.status==='done';
+  return `<div class="c ${c.status}" data-id="${c.id}"><span class="tag">${done?'已處理':'未處理'}</span>${msgHTML(c)}<div class="replies">${c.items.map(msgHTML).join('')}</div>
+  <div class="tools"><button data-act="reply">回覆</button>${isAdmin?`<button data-act="${done?'open':'done'}">${done?'重新打開':'標已處理'}</button><button data-act="del">刪除整串</button>`:''}</div>
+  <div class="rbox" hidden><textarea placeholder="${done?'對這次修改還有意見嗎？送出後會重新列為未處理':'回覆這則意見……'}"></textarea><button class="primary" data-act="send">送出回覆</button> <span class="err"></span></div></div>`;
 }
 function closeSheet(){sheet.classList.remove('open');selEl?.classList.remove('sel');selEl=null}
 function bindTools(after){
-  sheet.querySelectorAll('.tools button').forEach(b=>b.onclick=async()=>{
-    const id=+b.closest('.c').dataset.id, act=b.dataset.act;
+  sheet.querySelectorAll('.c [data-act]').forEach(b=>b.onclick=async()=>{
+    const card=b.closest('.c'), act=b.dataset.act, box=card.querySelector('.rbox');
+    if(act==='reply'){box.hidden=!box.hidden; if(!box.hidden)box.querySelector('textarea').focus(); return}
+    if(act==='send'){
+      const body=box.querySelector('textarea').value.trim(); if(!body)return;
+      b.disabled=true;
+      const c=threads.find(x=>x.id===+card.dataset.id);
+      try{
+        await rpc('review_add',{p_pass:LS.get('pass'),p_page:CFG.page,p_chapter:c.chapter,p_side:c.side,p_anchor:c.anchor,p_quote:c.quote,p_author:LS.get('name'),p_body:body,p_parent:c.id});
+        await load(); after(c.id);
+      }catch(e){box.querySelector('.err').textContent=e.message;b.disabled=false}
+      return;
+    }
+    const id=+(b.closest('.m')||card).dataset.id;
     try{
-      if(act==='del'){if(!confirm('確定刪除這則意見？'))return;await rpc('review_delete',{p_admin:LS.get('admin'),p_id:id})}
+      if(act==='del'){if(!confirm(b.closest('.m')?'確定刪除這則留言？':'確定刪除整個討論串？'))return;await rpc('review_delete',{p_admin:LS.get('admin'),p_id:id})}
       else await rpc('review_set_status',{p_admin:LS.get('admin'),p_id:id,p_status:act});
       await load(); after();
     }catch(e){alert(e.message)}
@@ -19029,14 +19055,16 @@ function openFor(el){
   selEl?.classList.remove('sel'); selEl=el; el.classList.add('sel'); dock(el.dataset.a.split('-')[0]);
   const ch=el.closest('section').dataset.ch, a=el.dataset.a, side=a.startsWith('new')?'直白版':'原稿';
   const title=el.closest('section').querySelector('h2').textContent;
-  const list=comments.filter(c=>locate(c)===el);
+  const list=threads.filter(c=>locate(c)===el);
   sheet.innerHTML=`<button class="x">關閉</button><div class="side">${esc(title)}・${side}</div>
   <blockquote>${esc(textOf(el))}</blockquote>${list.map(cHTML).join('')}
+  ${list.length?'<button id="rv-more">對這一句另外提一則意見</button>':''}<div id="rv-new"${list.length?' hidden':''}>
   <label>你的意見</label><textarea id="rv-body" placeholder="哪裡看不懂、哪裡怪、想怎麼改……"></textarea>
-  <button class="primary" id="rv-send">送出</button> <span class="err" id="rv-err"></span>`;
+  <button class="primary" id="rv-send">送出</button> <span class="err" id="rv-err"></span></div>`;
   sheet.classList.add('open');
   sheet.querySelector('.x').onclick=closeSheet;
   bindTools(()=>openFor(el));
+  if($('#rv-more'))$('#rv-more').onclick=()=>{$('#rv-more').hidden=true;$('#rv-new').hidden=false;$('#rv-body').focus()};
   $('#rv-send').onclick=async()=>{
     const body=$('#rv-body').value.trim(); if(!body)return;
     $('#rv-send').disabled=true;
@@ -19047,21 +19075,24 @@ function openFor(el){
   };
 }
 function overview(f='open'){
-  const list=comments.filter(c=>f==='all'||c.status===f), cnt=s=>comments.filter(c=>c.status===s).length;
+  const list=threads.filter(c=>f==='all'||c.status===f), cnt=s=>threads.filter(c=>c.status===s).length;
   const groups={}; list.forEach(c=>(groups[c.chapter]??=[]).push(c));
   const titles={}; document.querySelectorAll('section').forEach(s=>titles[s.dataset.ch]=s.querySelector('h2').textContent);
-  let h=`<button class="x">關閉</button><b>意見總覽</b><div class="tabs">${[['open',`未處理 ${cnt('open')}`],['done',`已處理 ${cnt('done')}`],['all',`全部 ${comments.length}`]].map(([k,t])=>`<button data-f="${k}" class="${k===f?'on':''}">${t}</button>`).join('')}</div><div class="ov">`;
+  let h=`<button class="x">關閉</button><b>意見總覽</b><div class="tabs">${[['open',`未處理 ${cnt('open')}`],['done',`已處理 ${cnt('done')}`],['all',`全部 ${threads.length}`]].map(([k,t])=>`<button data-f="${k}" class="${k===f?'on':''}">${t}</button>`).join('')}</div><div class="ov">`;
   for(const ch in groups){
     h+=`<h4>${esc(titles[ch]||ch)}</h4>`;
-    groups[ch].forEach(c=>{const el=locate(c), moved=el&&!spanOf(c.chapter,c.anchor);
+    groups[ch].forEach(c=>{const el=locate(c), moved=el&&el!==spanOf(c.chapter,c.anchor);
       h+=`<div class="item" data-i="${c.id}"><div class="q">${c.side==='new'?'直白版':'原稿'}｜${esc(c.quote)}</div>${el?`<button class="jump">${moved?'跳到改過的句子':'跳到這一句'}</button>`:'<span class="side">原句已改動，找不到位置</span>'}${cHTML(c)}</div>`});
   }
   if(!list.length)h+='<p>目前沒有意見。</p>';
   sheet.innerHTML=h+'</div>'; dock('new'); sheet.classList.add('open');
   sheet.querySelector('.x').onclick=closeSheet;
   sheet.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>overview(b.dataset.f));
-  bindTools(()=>overview(f));
-  sheet.querySelectorAll('.item').forEach(it=>it.querySelectorAll('.q,.jump').forEach(x=>x.onclick=()=>jump(comments.find(c=>c.id===+it.dataset.i))));
+  bindTools(id=>{ // 回覆會把討論串移回未處理，跟著切過去，才看得到剛送出的回覆
+    overview(id&&f==='done'?'open':f);
+    if(id)sheet.querySelector(`.c[data-id="${id}"]`)?.scrollIntoView({block:'center'});
+  });
+  sheet.querySelectorAll('.item').forEach(it=>it.querySelectorAll('.q,.jump').forEach(x=>x.onclick=()=>jump(threads.find(c=>c.id===+it.dataset.i))));
 }
 function login(msg=''){
   sheet.innerHTML=`<button class="x">關閉</button><b>開始審稿</b>
@@ -19088,7 +19119,7 @@ $('#rv-toggle').onclick=()=>{
   if(document.body.classList.contains('review')){document.body.classList.remove('review');$('#rv-toggle').textContent='開始審稿';$('#rv-toggle').classList.remove('on');$('#rv-hint').hidden=true;closeSheet()}
   else if(LS.get('name')&&LS.get('pass'))start().catch(e=>login(e.message)); else login();
 };
-$('#rv-ov').onclick=()=>overview(comments.some(c=>c.status==='open')?'open':'done');
+$('#rv-ov').onclick=()=>overview(threads.some(c=>c.status==='open')||!threads.length?'open':'done');
 document.querySelector('main').addEventListener('click',e=>{
   if(!document.body.classList.contains('review'))return;
   const el=e.target.closest('.s'); if(el)openFor(el);
