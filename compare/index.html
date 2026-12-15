@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>天蝕 第一幕：原稿與直白版對照</title>
+<title>天蝕：原稿與直白版對照</title>
 <style>
 :root{--bg:#f7f4ee;--ink:#222;--muted:#777;--line:#ddd5c7;--a:#8a5a2b;--b:#2b5a8a;--mark:#f3d98b;--done:#cfe3cf;--panel:#fffdf8}
 *{box-sizing:border-box}
@@ -11,10 +11,12 @@ header strong{margin-right:auto;font-family:sans-serif;font-size:15px}
 button{font:14px sans-serif;padding:.3rem .7rem;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}
 button.on{background:var(--ink);color:#fff}
 button.primary{background:var(--b);color:#fff;border-color:var(--b)}
-nav{padding:.5rem 1rem;font:14px sans-serif;display:flex;flex-wrap:wrap;gap:.3rem .9rem}
-nav a{color:var(--a)}
-main{max-width:1400px;margin:0 auto;padding:0 1rem 6rem}
-h2{margin:2.5rem 0 .2rem;font-size:1.4rem}
+nav{padding:.6rem 1rem;display:flex;justify-content:center;gap:.5rem}
+nav select{font:15px sans-serif;padding:.3rem;max-width:60vw;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+nav.foot{padding-bottom:5rem}
+button:disabled{opacity:.35;cursor:default}
+main{max-width:1400px;margin:0 auto;padding:0 1rem 1rem}
+h2{margin:1rem 0 .2rem;font-size:1.4rem}
 .meta,.warn{font:13px sans-serif;color:var(--muted);margin:0 0 .5rem}
 .warn{color:#a33}
 .scene{font:12px sans-serif;color:var(--muted);margin:1.2rem 0 .3rem;border-top:1px dashed var(--line);padding-top:.4rem}
@@ -61,33 +63,33 @@ body.only-new .new{border:0;padding:0}
 .hint{font:13px sans-serif;color:var(--muted);text-align:center;margin:.5rem}
 </style></head>
 <body>
-<header><strong>天蝕 第一幕：原稿／直白版</strong>
+<header><strong>天蝕：原稿／直白版</strong>
 <span class="modes"><button data-m="" class="on">並排</button><button data-m="only-orig">只看原稿</button><button data-m="only-new">只看直白版</button></span>
 <span id="rv" hidden><button id="rv-toggle">開始審稿</button> <button id="rv-ov" hidden>意見總覽</button></span>
 </header>
-<nav><a href="#c0">序章　掃把星</a>
-<a href="#c1">第一章　手環</a>
-<a href="#c2">第二章　出門</a>
-<a href="#c3">第三章　梳子</a>
-<a href="#c4">第四章　下禮拜</a>
-<a href="#c5">第五章　點燈</a>
-<a href="#c6">第六章　上螺絲</a>
-<a href="#c7">第七章　起子</a>
-<a href="#c8">第八章　熔星的街區</a>
-<a href="#c9">第八章甲　巷口</a>
-<a href="#c10">第九章　針腳</a>
-<a href="#c11">第十章　風扇</a>
-<a href="#c12">第十一章　熄掉的燈</a>
-<a href="#c13">第十二章　墜星</a>
-<a href="#c14">第十三章　回不了家</a>
-<a href="#c15">第十四章　上層的紅光</a>
-<a href="#c16">第十五章　空掉的修理鋪</a>
-<a href="#c17">第十六章　共鳴刃</a>
-<a href="#c18">第十七章　艾菈</a>
-<a href="#c19">第十八章　回來梳</a>
-<a href="#c20">第十九章　安置點</a></nav>
+<nav><button data-go="-1">上一章</button><select id="ch" aria-label="選章節"><option value="00-序章">序章　掃把星</option>
+<option value="01-第一章">第一章　手環</option>
+<option value="02-第二章">第二章　出門</option>
+<option value="03-第三章">第三章　梳子</option>
+<option value="04-第四章">第四章　下禮拜</option>
+<option value="05-第五章">第五章　點燈</option>
+<option value="06-第六章">第六章　上螺絲</option>
+<option value="07-第七章">第七章　起子</option>
+<option value="08-第八章">第八章　熔星的街區</option>
+<option value="08甲-巷口">第八章甲　巷口</option>
+<option value="09-第九章">第九章　針腳</option>
+<option value="10-第十章">第十章　風扇</option>
+<option value="11-第十一章">第十一章　熄掉的燈</option>
+<option value="12-第十二章">第十二章　墜星</option>
+<option value="13-第十三章">第十三章　回不了家</option>
+<option value="14-第十四章">第十四章　上層的紅光</option>
+<option value="15-第十五章">第十五章　空掉的修理鋪</option>
+<option value="16-第十六章">第十六章　共鳴刃</option>
+<option value="17-第十七章">第十七章　艾菈</option>
+<option value="18-第十八章">第十八章　回來梳</option>
+<option value="19-第十九章">第十九章　安置點</option></select><button data-go="1">下一章</button></nav>
 <p class="hint" id="rv-hint" hidden>審稿模式：點任何一句就能留意見；有底色的句子已經有人留過。</p>
-<main><section id="c0" data-ch="00-序章"><h2>序章　掃把星</h2><p class="meta">原稿 7,008 字　直白版 9,150 字（+31%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ce25cad336-0">六張配給票，是凱爾這個月剩下的全部口糧，現在他的口袋卻是空的。</span><span class="s" data-a="orig-f530d8970d-0">格雷還欠他一筆押貨的酬勞，這個月剩下的飯，就只能指望那筆錢了。</span></p>
+<main><section hidden data-ch="00-序章"><h2>序章　掃把星</h2><p class="meta">原稿 7,008 字　直白版 9,147 字（+31%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ce25cad336-0">六張配給票，是凱爾這個月剩下的全部口糧，現在他的口袋卻是空的。</span><span class="s" data-a="orig-f530d8970d-0">格雷還欠他一筆押貨的酬勞，這個月剩下的飯，就只能指望那筆錢了。</span></p>
 <p><span class="s" data-a="orig-b7cfb07b7b-0">無光區沒有天空，頭頂只有一層散不開的灰，像髒玻璃一樣，把上面的光和下面的人隔開。</span><span class="s" data-a="orig-7c0ed518fa-0">凱爾坐在搖晃的搬運車上，渾身是灰和油汙，右手在黑手套裡一下一下地轉著指節。</span></p>
 <p><span class="s" data-a="orig-6573597750-0">他的袖口上黏著熵獸的殘渣。</span><span class="s" data-a="orig-422eb910d7-0">那種黑殼的東西一死就碎成渣，乾了以後一摳就掉。</span><span class="s" data-a="orig-053dfe3fbc-0">他摳下一塊，看著它落在膝蓋上，這已經是這個月的第三次了。</span></p>
 <p><span class="s" data-a="orig-c99ac51bdc-0">下層的人都叫他黑手，因為他右手那隻手套從來沒有脫下來過。</span></p>
@@ -196,7 +198,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-5a04da1428-0">凱爾沒接話。</span><span class="s" data-a="new-2002cac655-0">他先捏過托比被壓住的那條腿，骨頭是直的，沒斷；又按了一下肋骨，托比嘶了一聲，肋骨倒是完整的；最後扳過托比的頭，後腦也沒流血。</span><span class="s" data-a="new-f31bd23d2f-0">三樣都確認過了，他才放下心。</span></p>
 <p><span class="s" data-a="new-65cd83ae3b-0">「起子先還。」</span></p>
 <p><span class="s" data-a="new-3127b52c18-0">說完這句話，他才發現自己的左手一直在抖。</span><span class="s" data-a="new-7b604c5b79-0">剛才他其實怕得要命，怕拖出來的是一個不會笑的托比。</span></p>
-<p><span class="s" data-a="new-9769eaca1b-0">工頭多馬走了過來。</span><span class="s" data-a="new-158bb0ed86-0">多馬是開採場的工頭，這條搬運線上的人和鑽機都歸他管。</span><span class="s" data-a="new-f91e1ae9a9-0">他看了看地上那堆黑的，又看了凱爾一眼，什麼也沒問，只是側過身，剛好擋在衛兵的視線和凱爾的右手之間。</span></p>
+<p><span class="s" data-a="new-76a67f2931-0">多馬走了過來。</span><span class="s" data-a="new-4568d07ef9-0">他是開採場的工頭，這條搬運線上的人和鑽機都歸他管。</span><span class="s" data-a="new-f91e1ae9a9-0">他看了看地上那堆黑的，又看了凱爾一眼，什麼也沒問，只是側過身，剛好擋在衛兵的視線和凱爾的右手之間。</span></p>
 <p><span class="s" data-a="new-7a48b879a3-0">凱爾看得出來，他是故意的。</span><span class="s" data-a="new-34f8132d7c-0">一個能空手打碎熵獸的修理工，衛兵要是看見了，事情就不會只是記一筆工傷那麼簡單，多馬在替他遮那隻手。</span></p>
 <p><span class="s" data-a="new-4336e5cfad-0">然後多馬蹲下去，從腰包裡抽出兩張配給票，塞進托比手裡。</span><span class="s" data-a="new-dfaecf7e97-0">腰包扁得很，他捏了兩下才摸出來。</span></p>
 <p><span class="s" data-a="new-9b755774e3-0">托比張嘴想說自己沒什麼大礙，多馬瞪了他一眼，他就把話吞了回去。</span></p>
@@ -550,7 +552,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-5db56207cd-0">她把手鍊握得更緊，沒再睡。</span></p></div></div><div class="scene">場景 7</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-64b53e54cb-0">很久以後，下層的人還會說，那一夜有一顆掃把星掉進了無光區，帶來了災厄。</span></p>
 <p><span class="s" data-a="orig-d7b392a771-0">他們不知道，那天晚上，是凱爾的手先認出了她。</span></p></div><div class="col new"><p><span class="s" data-a="new-64b53e54cb-0">很久以後，下層的人還會說，那一夜有一顆掃把星掉進了無光區，帶來了災厄。</span></p>
 <p><span class="s" data-a="new-d7b392a771-0">他們不知道，那天晚上，是凱爾的手先認出了她。</span></p></div></div></section>
-<section id="c1" data-ch="01-第一章"><h2>第一章　手環</h2><p class="meta">原稿 10,462 字　直白版 14,405 字（+38%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-6c67e517fa-0">少女睜著眼睛等天亮。</span><span class="s" data-a="orig-ac3f2fe925-0">門邊那個人影一直沒動，她握著手鍊看著他。</span><span class="s" data-a="orig-3f0cfeb333-0">遠處的鐘敲了第一下，她的手指在手鍊上收緊了，這時候門縫底下亮起一條光，是公共區的燈。</span></p>
+<section hidden data-ch="01-第一章"><h2>第一章　手環</h2><p class="meta">原稿 10,462 字　直白版 14,405 字（+38%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-6c67e517fa-0">少女睜著眼睛等天亮。</span><span class="s" data-a="orig-ac3f2fe925-0">門邊那個人影一直沒動，她握著手鍊看著他。</span><span class="s" data-a="orig-3f0cfeb333-0">遠處的鐘敲了第一下，她的手指在手鍊上收緊了，這時候門縫底下亮起一條光，是公共區的燈。</span></p>
 <p><span class="s" data-a="orig-8ba472f8d3-0">屋子跟著灰亮了起來，她終於看得見他的臉：下巴上有沒刮的鬍渣，眉頭就算睡著了也還皺著，右手放在腿上。</span></p>
 <p><span class="s" data-a="orig-914e4d3e18-0">夢裡那隻手，從指尖開始，一寸一寸地黑下去。</span></p>
 <p><span class="s" data-a="orig-e6c25de7cd-0">少女想等他醒了以後，問他那隻手痛不痛。</span></p>
@@ -1298,7 +1300,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-fddd48f0f9-0">他不知道這陣燙是從哪裡來的，只知道，那股被她抽走的燒灼，正在回來。</span></p>
 <p><span class="s" data-a="new-18e32ebb43-0">他想起那條鏈子內側的紋，想起上層那座電梯站裡，那個封著的艙。</span></p>
 <p><span class="s" data-a="new-61e1404885-0">他把右手翻過來，掌心壓在膝蓋上，壓到換班的鐘響。</span></p></div></div></section>
-<section id="c2" data-ch="02-第二章"><h2>第二章　出門</h2><p class="meta">原稿 4,957 字　直白版 7,019 字（+42%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-e2b941d618-0">手環戴上以後，痛退了一些。</span><span class="s" data-a="orig-f9023a6e57-0">夜裡少女還是會醒，醒了就摸一摸手腕上那圈金屬，又睡回去。</span><span class="s" data-a="orig-ecdef8ef5c-0">凱爾每天早上都會看一眼她的手臂，紋路還是暗的。</span></p>
+<section hidden data-ch="02-第二章"><h2>第二章　出門</h2><p class="meta">原稿 4,957 字　直白版 7,019 字（+42%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-e2b941d618-0">手環戴上以後，痛退了一些。</span><span class="s" data-a="orig-f9023a6e57-0">夜裡少女還是會醒，醒了就摸一摸手腕上那圈金屬，又睡回去。</span><span class="s" data-a="orig-ecdef8ef5c-0">凱爾每天早上都會看一眼她的手臂，紋路還是暗的。</span></p>
 <p><span class="s" data-a="orig-702d341aa6-0">手環戴上的第三天，他出門去隔壁買票。</span><span class="s" data-a="orig-9785b824da-0">門一開，外面的聲音就一起湧了進來：有人在刮鍋，有人在討價還價，一個小孩一路跑過去，鞋底拍著鐵皮，邊跑邊喊誰的名字。</span><span class="s" data-a="orig-98b6b34fd9-0">等門關上，屋裡又只剩下爐子的聲音。</span></p>
 <p><span class="s" data-a="orig-51087867b3-0">他買完票回來，一推開門，就看見少女站在門邊，眼睛還朝著門縫外面。</span><span class="s" data-a="orig-e94ca024cb-0">他反手把門帶上，她的手卻還搭在門閂上，捨不得拿開。</span></p>
 <p><span class="s" data-a="orig-c489231ffe-0">「剛才跑過去的那個，」她說，「是小孩嗎？」</span></p>
@@ -1580,7 +1582,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-57abbd700d-0">燈光從桌子那頭照過來，照在他放在膝上的右手上，連黑手套都被照淡了一點。</span><span class="s" data-a="new-aab5c08d6f-0">剛才她碰到的就是這裡。</span><span class="s" data-a="new-01f55374e0-0">他沒有把手收進暗處，就讓它那樣放在光裡。</span></p>
 <p><span class="s" data-a="new-6494a1190a-0">「……修得不錯。」</span><span class="s" data-a="new-fdd553df0e-0">他說，眼睛還盯著收音機。</span><span class="s" data-a="new-c48331b176-0">他不太會誇人，這句話說出口，自己都覺得彆扭，所以沒有抬頭。</span></p>
 <p><span class="s" data-a="new-9be9e216b0-0">她低著頭，又讓燈亮了一點。</span></p></div></div></section>
-<section id="c3" data-ch="03-第三章"><h2>第三章　梳子</h2><p class="meta">原稿 6,981 字　直白版 8,859 字（+27%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-e129664519-0">熄燈的鐘敲起來的時候，他伸手要去收那盞燈，她的兩隻手卻先到了，把燈座整個抱在懷裡。</span></p>
+<section hidden data-ch="03-第三章"><h2>第三章　梳子</h2><p class="meta">原稿 6,981 字　直白版 8,859 字（+27%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-e129664519-0">熄燈的鐘敲起來的時候，他伸手要去收那盞燈，她的兩隻手卻先到了，把燈座整個抱在懷裡。</span></p>
 <p><span class="s" data-a="orig-4ef55514da-0">「鬆手。」</span></p>
 <p><span class="s" data-a="orig-21f9042ed3-0">她不肯鬆。</span><span class="s" data-a="orig-a4c037bd8d-0">那是她修好的第一樣東西。</span><span class="s" data-a="orig-97d9f01cab-0">第九下敲完，連餘音都散乾淨了，她的手指還扣在底座上。</span></p>
 <p><span class="s" data-a="orig-31c32f71eb-0">他等了一會兒，才說：「那是人家的。」</span></p>
@@ -2002,7 +2004,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-3d9cdfa40c-0">他把防塵布的角拉平，沒有出聲。</span><span class="s" data-a="new-cc91ccdd7b-0">他是真的不知道。</span></p>
 <p><span class="s" data-a="new-180e03a80a-0">她等了一會兒，沒等到回答，就自己爬下床，赤腳蹲到水桶邊，舀了半勺水端回來，把布掀開一半，沿著罐頭蓋的邊，一滴一滴澆下去。</span></p>
 <p><span class="s" data-a="new-c486a56339-0">凱爾看著她澆水，想起來，苔會不會痛，他答不出來；可是痛是什麼樣子，她比誰都清楚。</span></p></div></div></section>
-<section id="c4" data-ch="04-第四章"><h2>第四章　下禮拜</h2><p class="meta">原稿 5,497 字　直白版 6,911 字（+26%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-21a19a50dd-0">「起子我有帶啦。」</span><span class="s" data-a="orig-10a51308ef-0">托比拍了拍腰帶，「你看，沒弄丟吧。」</span></p>
+<section hidden data-ch="04-第四章"><h2>第四章　下禮拜</h2><p class="meta">原稿 5,497 字　直白版 6,900 字（+26%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-21a19a50dd-0">「起子我有帶啦。」</span><span class="s" data-a="orig-10a51308ef-0">托比拍了拍腰帶，「你看，沒弄丟吧。」</span></p>
 <p><span class="s" data-a="orig-e5024ada6e-0">「那就還我。」</span></p>
 <p><span class="s" data-a="orig-76b4a21366-0">「我在用啊。」</span></p>
 <p><span class="s" data-a="orig-5b95f5f7d8-0">他還真的在用。</span><span class="s" data-a="orig-40c9b9516a-0">那支一字起子的柄上纏著銅線，他把起子頂進籠門的縫裡一撬，門就彈開了。</span><span class="s" data-a="orig-6c17d6e46c-0">坑口的鐵架上掛著一籠靜蛾，灰白色的，有十幾隻，一聞到他手裡那把燈苔，全都撲到鐵絲上來。</span></p>
@@ -2072,7 +2074,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-0ed2191f37-0">托比的意思是，那盞燈要等他有了錢，親手把錢付給她，才肯拿回去。</span></p>
 <p><span class="s" data-a="new-c713b543ba-0">一雙大靴子從旁邊踩過去，又退了回來。</span></p>
 <p><span class="s" data-a="new-15cff69836-0">「你們兩個，」多馬的聲音從很高的地方落下來，「講話能當飯吃嗎？」</span></p>
-<p><span class="s" data-a="new-9b89160d03-0">多馬是這一班礦工的工頭。</span><span class="s" data-a="new-be4de73f8e-0">貨架壓住托比那天，就是他側過身，替凱爾擋住了衛兵的視線，又把腰包裡最後兩張票塞給了托比。</span></p>
+<p><span class="s" data-a="new-6eb6bbffd3-0">貨架壓住托比那天，就是多馬側過身，替凱爾擋住了衛兵的視線，又把腰包裡最後兩張票塞給了托比。</span></p>
 <p><span class="s" data-a="new-3a7de26dcd-0">「多馬工頭！」</span><span class="s" data-a="new-cff5b1b84f-0">托比跳了起來，「等我領了工錢就請你喝酒，黑手也一起來，兩頓併成一頓。」</span></p>
 <p><span class="s" data-a="new-d1d8668956-0">「你欠的是兩個人，就得請兩頓。」</span></p>
 <p><span class="s" data-a="new-46a34a0dd2-0">「那下禮拜先請一個。」</span></p>
@@ -2381,7 +2383,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-a3aa6c8f01-0">「欠我起子的那個。」</span></p>
 <p><span class="s" data-a="new-11362cb217-0">「他跑什麼？」</span></p>
 <p><span class="s" data-a="new-a7c103f18f-0">「餓了吧。」</span><span class="s" data-a="new-5a7dca5f3e-3">凱爾說。</span></p></div></div></section>
-<section id="c5" data-ch="05-第五章"><h2>第五章　點燈</h2><p class="meta">原稿 5,381 字　直白版 8,167 字（+52%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-7c2ffcee4b-0">過了幾天，托比不見的消息就傳開了。</span></p>
+<section hidden data-ch="05-第五章"><h2>第五章　點燈</h2><p class="meta">原稿 5,381 字　直白版 8,167 字（+52%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-7c2ffcee4b-0">過了幾天，托比不見的消息就傳開了。</span></p>
 <p><span class="s" data-a="orig-3fa0ca4c6e-0">「他的手黑了。」</span><span class="s" data-a="orig-ebe45c3ce5-0">瑪姬在攤子前跟人說，聲音壓得很低，「他娘三天前半夜才發現，已經黑到手腕了。</span><span class="s" data-a="orig-985224594f-0">人睡不著，一直往東邊看，說那邊有人在哭，都沒人去接。」</span></p>
 <p><span class="s" data-a="orig-b59771460a-0">「然後呢？」</span></p>
 <p><span class="s" data-a="orig-996cae8fee-0">「然後就走了啊。」</span><span class="s" data-a="orig-b888ce00e3-0">瑪姬說，「連鞋都沒穿。」</span></p>
@@ -2746,7 +2748,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-4bbc306c7a-0">他沒有回答。</span><span class="s" data-a="new-18e1c664a1-0">她不知道他是答不出來，還是不想答。</span></p>
 <p><span class="s" data-a="new-4239e0c859-0">手環還留著一點餘溫，她把戴著它的那隻手縮進袖子裡，往他那邊靠過去。</span><span class="s" data-a="new-b32d15b038-0">碰到他左肩的時候，那塊肩膀繃了一下。</span><span class="s" data-a="new-7bbdbb22c0-0">她以為碰痛了他，想退開，他卻沒有動。</span><span class="s" data-a="new-ac123cee75-0">她就沒退，靠著那塊剛上過藥的肩膀，和他一起看著下面那條發光的河。</span><span class="s" data-a="new-897111f24a-0">遠處的鐘敲了九下，公共區的燈熄了，整個聚落沉進黑暗裡，眼前只剩下那條河。</span></p>
 <p><span class="s" data-a="new-a6fbfdb415-0">她回過頭。</span><span class="s" data-a="new-87f8d3a2e1-0">從圍牆塌掉的那個缺口看過去，廣場上那些小燈還沒燒完，一小片，全朝著東邊。</span><span class="s" data-a="new-0708745b72-0">斷口上那一盞也是。</span></p></div></div></section>
-<section id="c6" data-ch="06-第六章"><h2>第六章　上螺絲</h2><p class="meta">原稿 7,793 字　直白版 9,758 字（+25%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ccbe0c21f1-0">「賒一張。」</span></p>
+<section hidden data-ch="06-第六章"><h2>第六章　上螺絲</h2><p class="meta">原稿 7,793 字　直白版 9,758 字（+25%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ccbe0c21f1-0">「賒一張。」</span></p>
 <p><span class="s" data-a="orig-776bbac6cf-0">那男人在摺疊桌前磨蹭了半天，才把這三個字吐出來。</span><span class="s" data-a="orig-2f600d1448-0">他的濾芯堵死了，工錢卻要後天才下得來。</span></p>
 <p><span class="s" data-a="orig-67f1b87343-0">瑪姬的眼睛略過他的臉，先看他的鞋，再看他指甲縫裡的泥。</span><span class="s" data-a="orig-1d4a078faa-0">「後天什麼時候？」</span></p>
 <p><span class="s" data-a="orig-756849209b-0">「熄燈以前。」</span></p>
@@ -3186,7 +3188,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-f22ad41719-1">「嗯。」</span></p>
 <p><span class="s" data-a="new-87c647835e-0">「嗯什麼嗯。</span><span class="s" data-a="new-b899dda448-0">早點來，神罰的。」</span></p>
 <p><span class="s" data-a="new-cf3e9d5e5a-0">阿塔娜西婭拉好帽兜，照著那條線往回走。</span><span class="s" data-a="new-b3291ae429-0">第八下還沒有敲。</span></p></div></div></section>
-<section id="c7" data-ch="07-第七章"><h2>第七章　起子</h2><p class="meta">原稿 5,734 字　直白版 7,414 字（+29%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-03de9e0786-0">阿塔娜西婭把那盞燈擦了三遍。</span><span class="s" data-a="orig-3c592f6ea7-0">燈罩上的裂痕擦不掉，她就用指腹沿著裂痕摸過去，摸到最底下，再摸回來。</span><span class="s" data-a="orig-95ba4b0b54-0">燈座裡那塊結晶是新換的，是凱爾從自己的存貨裡挑出來的，比修理鋪桌上那盞還要亮一點。</span></p>
+<section hidden data-ch="07-第七章"><h2>第七章　起子</h2><p class="meta">原稿 5,734 字　直白版 7,414 字（+29%）</p><p class="warn">兩版場景數不同，整章並排。</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-03de9e0786-0">阿塔娜西婭把那盞燈擦了三遍。</span><span class="s" data-a="orig-3c592f6ea7-0">燈罩上的裂痕擦不掉，她就用指腹沿著裂痕摸過去，摸到最底下，再摸回來。</span><span class="s" data-a="orig-95ba4b0b54-0">燈座裡那塊結晶是新換的，是凱爾從自己的存貨裡挑出來的，比修理鋪桌上那盞還要亮一點。</span></p>
 <p><span class="s" data-a="orig-91e739c490-0">桌上那盞，這幾天越來越暗了。</span><span class="s" data-a="orig-d9f5762e38-0">早上凱爾點燈的時候敲了兩下燈罩，光晃了一下，還是灰灰的。</span></p>
 <p><span class="s" data-a="orig-b55a24603d-0">「該換了。」</span><span class="s" data-a="orig-01aff407c2-0">他說，「便宜的就是這樣，亮不了多久。」</span></p>
 <p><span class="s" data-a="orig-b24b4c66ba-0">「那為什麼不換呢？」</span></p>
@@ -3542,7 +3544,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-318b8c3b9d-0">巷子底，那扇窗還亮著。</span></p>
 <p><span class="s" data-a="new-84ca3de786-0">燈點了一整夜，照著外面那條已經空了的巷子。</span><span class="s" data-a="new-e6f49381ab-0">漢娜還在等。</span></p>
 <p><span class="s" data-a="new-7f175866d2-0">她把袖子裡的起子握緊了。</span></p></div></div></section>
-<section id="c8" data-ch="08-第八章"><h2>第八章　熔星的街區</h2><p class="meta">原稿 5,575 字　直白版 7,806 字（+40%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-6f238ddbc1-0">巷子裡那幾道黑痕，過了三天還沒褪。</span><span class="s" data-a="orig-b739fd1106-0">有人拿水沖過，有人拿鐵刷刷過，可是黑的東西已經滲進地裡，怎麼刷都刷不掉，後來也就沒人刷了，大家走路的時候繞開一點就是。</span></p>
+<section hidden data-ch="08-第八章"><h2>第八章　熔星的街區</h2><p class="meta">原稿 5,575 字　直白版 7,806 字（+40%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-6f238ddbc1-0">巷子裡那幾道黑痕，過了三天還沒褪。</span><span class="s" data-a="orig-b739fd1106-0">有人拿水沖過，有人拿鐵刷刷過，可是黑的東西已經滲進地裡，怎麼刷都刷不掉，後來也就沒人刷了，大家走路的時候繞開一點就是。</span></p>
 <p><span class="s" data-a="orig-71767fe967-0">那兩塊燒焦的波浪鐵板，凱爾拖回了鋪子後面，說還能用。</span></p>
 <p><span class="s" data-a="orig-0652d4e25c-0">第四天早上，瑪姬來拍門。</span></p>
 <p><span class="s" data-a="orig-25ed9efc7d-0">「黑手！</span><span class="s" data-a="orig-0337765321-0">你那個寄放的，借我一下啦。」</span></p>
@@ -3940,7 +3942,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-816b29ffd5-0">那天晚上，她看見了一件事：停在漢娜窗前、被凱爾一刀砍倒的那隻東西，腰上插著托比借走的那支起子。</span></p>
 <p><span class="s" data-a="new-231746d6b0-0">今天，她看著屋裡的三個人，沒有一個知道這件事。</span><span class="s" data-a="new-fc3f9ba116-0">漢娜在罐頭裡替兒子存買鞋的錢；多馬替他餵蛾、替他提水；砍下那一刀的人，就蹲在那一家的角落裡，把濾水器一圈一圈地鎖緊。</span></p>
 <p><span class="s" data-a="new-168c3f7e9e-0">她不知道該拿這件事怎麼辦。</span><span class="s" data-a="new-340ee52fb8-0">她只知道，起子在她的袖子裡，又多待了一天。</span></p></div></div></section>
-<section id="c9" data-ch="08甲-巷口"><h2>第八章甲　巷口</h2><p class="meta">原稿 5,195 字　直白版 6,644 字（+28%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-d00df6bd75-0">攤子旁邊又站了一個人。</span></p>
+<section hidden data-ch="08甲-巷口"><h2>第八章甲　巷口</h2><p class="meta">原稿 5,195 字　直白版 6,644 字（+28%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-d00df6bd75-0">攤子旁邊又站了一個人。</span></p>
 <p><span class="s" data-a="orig-1eac3b16db-0">他是前天早上來的，穿著開採場的工作服，兩隻手都戴著工作手套，右手提著一個鐵飯盒。</span><span class="s" data-a="orig-191e5420ef-0">他不買票，也不換東西，就站在鐵皮牆邊，臉朝著東邊。</span><span class="s" data-a="orig-e8003afc35-0">上一個人也是站在這塊地方，走了還不到十天。</span></p>
 <p><span class="s" data-a="orig-57fafa3dcd-0">「第四個了。」</span><span class="s" data-a="orig-5df1405c5d-0">瑪姬數著票，嘴唇幾乎沒動，「妳別老盯著人家看。」</span></p>
 <p><span class="s" data-a="orig-18f76b37ce-0">阿塔娜西婭把眼睛收回麻繩上。</span><span class="s" data-a="orig-6f1846eadc-0">她坐在那張小板凳上理繩子，一捆理完了，眼睛還是會往那邊去。</span><span class="s" data-a="orig-1879b726be-0">那個人一站就是大半天，肩膀不晃，腳也不換，只有左手偶爾抬起來抓一下脖子。</span><span class="s" data-a="orig-42bf390367-0">右手卻從來不動，飯盒一直提在同一個高度。</span><span class="s" data-a="orig-d95399a85a-0">盒子是空的，有人推車從旁邊擦過去，盒蓋就跟著響一聲。</span></p>
@@ -4219,7 +4221,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-d23776ec8e-0">所以這件事，也不能跟漢娜講。</span></p>
 <p><span class="s" data-a="new-3b4a37dc5a-0">鐘敲了九下，公共區的燈熄了。</span><span class="s" data-a="new-14e3da90d3-0">她躺到行軍床上，面對著牆，把左邊的袖子又拉了一次，拉過手環，也拉過底下的布條。</span></p>
 <p><span class="s" data-a="new-b9dc36c845-0">這幾天她拉得太勤，袖口那一圈布摸起來，已經比別的地方薄了。</span></p></div></div></section>
-<section id="c10" data-ch="09-第九章"><h2>第九章　針腳</h2><p class="meta">原稿 6,359 字　直白版 7,950 字（+25%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ca90fb904a-0">左邊的袖口裂了。</span></p>
+<section hidden data-ch="09-第九章"><h2>第九章　針腳</h2><p class="meta">原稿 6,359 字　直白版 7,950 字（+25%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ca90fb904a-0">左邊的袖口裂了。</span></p>
 <p><span class="s" data-a="orig-16374047c2-0">那件外衣太大，袖子長出手指一截。</span><span class="s" data-a="orig-70f1f6e242-0">阿塔娜西婭這些天總把左邊那隻袖子往下拉，坐著拉，站起來拉，有人從攤子前面走過也拉，同一個地方就先磨薄了，起了毛。</span></p>
 <p><span class="s" data-a="orig-fe54799692-0">這天上午，她理麻繩理到一半，手一抬，布從邊上嗤地開了一道，有一指長，手環就從那道口子裡露了出來。</span><span class="s" data-a="orig-20dccfb705-0">她趕緊用右手把兩邊捏在一起，可是這樣一捏，就騰不出手理繩子了。</span></p>
 <p><span class="s" data-a="orig-e8eba5ce2a-0">「手抽筋啦？」</span><span class="s" data-a="orig-9601bc4eb9-0">瑪姬的眼睛盯著鐵盒，「妳那隻手都握半天了。」</span></p>
@@ -4575,7 +4577,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-cd11eb348d-0">巷子底那扇窗亮著。</span></p>
 <p><span class="s" data-a="new-91a74f88ca-0">她用右手摸著左邊的袖口，指腹順著針腳走了一圈，停在手腕內側。</span><span class="s" data-a="new-ff6e7c280f-0">線的上面一點，是布條，是那個結，結底下有硬硬的一條。</span></p>
 <p><span class="s" data-a="new-3f8cda7758-0">那件事她還是沒說出口，誰都沒說。</span><span class="s" data-a="new-dd04ab5d34-0">她摸著那支起子，等凱爾拍門。</span></p></div></div></section>
-<section id="c11" data-ch="10-第十章"><h2>第十章　風扇</h2><p class="meta">原稿 6,980 字　直白版 9,684 字（+39%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-a1766f8efc-0">阿塔娜西婭掀開那塊舊防塵布，青光漫到她臉上。</span></p>
+<section hidden data-ch="10-第十章"><h2>第十章　風扇</h2><p class="meta">原稿 6,980 字　直白版 9,684 字（+39%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-a1766f8efc-0">阿塔娜西婭掀開那塊舊防塵布，青光漫到她臉上。</span></p>
 <p><span class="s" data-a="orig-24f1d8e0dd-0">牆角的燈苔比昨天又厚了一指。</span><span class="s" data-a="orig-70be376dde-0">她跪在行軍床邊，舀了水沿著罐頭蓋澆下去，把最亮的那一片挪到暗處歇著，換一片瘦的上來。</span><span class="s" data-a="orig-b7136a96bb-0">最後把布蓋回去，四個角都壓好，再放下布簾。</span></p>
 <p><span class="s" data-a="orig-24d11e02a7-0">肩胛底下那片紋路還在痛。</span><span class="s" data-a="orig-b0cfda9220-0">苔能接走一些，可是接不完。</span></p>
 <p><span class="s" data-a="orig-2ffb3ba811-0">屋裡很悶。</span><span class="s" data-a="orig-4bf3f0c21c-0">公共區的燈開到最亮的時辰，鐵皮牆被烘了大半天，摸上去是溫的，空氣停在屋子中間不動，爐灰、機油和潮掉的布全攪在裡面。</span></p>
@@ -5086,7 +5088,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-bfd93ef851-0">「聽到了啦。」</span></p>
 <p><span class="s" data-a="new-39ee921254-0">她繞過牆角，手扶上門板的時候，鐘的尾音還沒散。</span><span class="s" data-a="new-044df9bdfc-0">門沒有閂，凱爾留著門在等她。</span></p>
 <p><span class="s" data-a="new-6890094471-0">背後傳來鐵皮拖地的聲音，她退回半步，探頭去看。</span><span class="s" data-a="new-f2f9aaa714-0">皮普從牆邊拖來半片廢鐵皮，架在兩塊石頭上，罩住那兩個字，免得明天以前被人踩掉。</span><span class="s" data-a="new-b20402d4e3-0">他趴下去往底下瞧了一眼，又把石頭往外挪開一些，免得壓到字的邊。</span></p></div></div></section>
-<section id="c12" data-ch="11-第十一章"><h2>第十一章　熄掉的燈</h2><p class="meta">原稿 6,274 字　直白版 8,956 字（+43%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-de6b8da448-0">凱爾去河邊充電站的那個早上，有人來敲門。</span></p>
+<section hidden data-ch="11-第十一章"><h2>第十一章　熄掉的燈</h2><p class="meta">原稿 6,274 字　直白版 8,949 字（+43%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-de6b8da448-0">凱爾去河邊充電站的那個早上，有人來敲門。</span></p>
 <p><span class="s" data-a="orig-f0d741d9b0-0">對方是用指節敲的，先敲了兩下，停了很久，才又敲一下。</span></p>
 <p><span class="s" data-a="orig-655fe4b3ee-0">阿塔娜西婭把門開了一條縫。</span><span class="s" data-a="orig-ba940eb34d-0">外面站著一個女人，一隻手抱著孩子，另一隻手夾著一台收音機。</span><span class="s" data-a="orig-ca3c3f437c-0">孩子大概三四歲，醒著，手指還含在嘴裡。</span></p>
 <p><span class="s" data-a="orig-7f3c475efe-0">「黑手不在嗎？」</span></p>
@@ -5226,7 +5228,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-7251046743-0">「一盞替他亮著，」瑪姬說，「一盞照他回家的路。」</span></p>
 <p><span class="s" data-a="new-16836a652e-0">一盞是替托比等著，一盞是讓托比認得路。</span></p>
 <p><span class="s" data-a="new-6fb759b010-0">瑪姬自己也蹲下去，點了兩盞。</span><span class="s" data-a="new-b8b9d10fd5-0">第二盞，她照樣用手掌圈著，等火站穩。</span><span class="s" data-a="new-7bd17a07b7-0">阿塔娜西婭等她往下說：漢娜的兩盞都是給托比的，那瑪姬的第二盞又是替誰點的？</span><span class="s" data-a="new-26e921cb13-0">瑪姬卻沒再開口。</span><span class="s" data-a="new-170f1b01db-0">她的臉繃得緊緊的，阿塔娜西婭就沒有問。</span></p>
-<p><span class="s" data-a="new-d852e0af8f-0">有一個人沒帶燈。</span><span class="s" data-a="new-395de0a39b-0">那人比誰都高出一個頭，頭盔夾在腋下，是多馬。</span><span class="s" data-a="new-728d37e318-0">多馬是礦坑的工頭，托比以前就在他的隊上；前些天，他還提著托比的工錢去過漢娜家。</span></p>
+<p><span class="s" data-a="new-d852e0af8f-0">有一個人沒帶燈。</span><span class="s" data-a="new-395de0a39b-0">那人比誰都高出一個頭，頭盔夾在腋下，是多馬。</span><span class="s" data-a="new-e2c941200d-0">托比以前就在他的隊上；前些天，他還提著托比的工錢去過漢娜家。</span></p>
 <p><span class="s" data-a="new-0d47405888-0">「走掉的那幾個，」瑪姬壓低了聲音，「都是他手底下的人。」</span></p>
 <p><span class="s" data-a="new-85acd76486-0">他走到漢娜那兩盞燈旁邊蹲下，從懷裡摸出一個扁壺和一個瓶蓋大的鐵杯，倒滿了，放在燈旁邊。</span><span class="s" data-a="new-0bf738a757-0">酒味飄過來，又散了。</span></p>
 <p><span class="s" data-a="new-4a0c1557ee-0">阿塔娜西婭記得，托比欠多馬一頓酒，老是說下禮拜請。</span><span class="s" data-a="new-1e2e992933-0">這一杯，是多馬替托比倒的。</span></p>
@@ -5399,7 +5401,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-b237250dd9-0">「是礦坑，不是她。」</span><span class="s" data-a="new-be3a7e4bb7-0">他說，「坑口的蛾，紅星掉下來以前就停過好幾回了。</span><span class="s" data-a="new-a7f99d4206-0">我報過，還不止一次。」</span></p>
 <p><span class="s" data-a="new-25e9aec237-0">坑口的籠子裡養著靜蛾，熵獸一靠近，牠們就全部停住不動，礦工拿牠們當警報。</span><span class="s" data-a="new-c147b5d4cd-0">多馬是在說，礦坑早在她來以前就出事了。</span></p>
 <p><span class="s" data-a="new-49cb325f7e-0">「柯爾，你吃的是熔星的飯。」</span></p>
-<p><span class="s" data-a="new-1980997a40-0">柯爾是多馬的姓。</span><span class="s" data-a="new-b42082c5a8-0">那人叫他的姓，是在提醒大家：他是熔星的工頭，當然替熔星講話。</span></p>
+<p><span class="s" data-a="new-1980997a40-0">柯爾是多馬的姓。</span><span class="s" data-a="new-83f1d07f70-0">那人這樣叫他，是在提醒大家：他領的是熔星的工錢，當然替熔星講話。</span></p>
 <p><span class="s" data-a="new-bf2643139f-0">「我吃熔星的飯，所以我知道坑裡挖到了什麼深度。」</span><span class="s" data-a="new-4b64693177-0">多馬說，「是坑在叫人，不是神，也不是哪一顆星。」</span></p>
 <p><span class="s" data-a="new-38a0bf3821-0">「那她來了以後，為什麼叫得更兇？」</span></p>
 <p><span class="s" data-a="new-750213e003-0">這一句，多馬答不出來。</span><span class="s" data-a="new-c9fbc60a0b-0">阿塔娜西婭在牆縫後面看著他，看著這個前些天才跟她說過「修得好」的人一個人站在那裡，話被二三十個人的聲音蓋了過去。</span><span class="s" data-a="new-05f79165e7-0">除了瑪姬，整條街只有他替她講話，可是他講不贏。</span></p>
@@ -5548,7 +5550,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-ace5e44f8a-0">一個是她自己記得的，阿塔娜西婭。</span><span class="s" data-a="new-286e3ceff3-0">掉下來以後她什麼都忘了，只剩這個名字，她也只告訴過凱爾一個人。</span></p>
 <p><span class="s" data-a="new-3eee19221b-0">一個是凱爾給的，阿冰，因為她的手是冰的。</span></p>
 <p><span class="s" data-a="new-433eff5c63-0">還有一個，整條街都會叫：掃把星。</span></p></div></div></section>
-<section id="c13" data-ch="12-第十二章"><h2>第十二章　墜星</h2><p class="meta">原稿 5,525 字　直白版 7,194 字（+30%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-10cca0c140-0">那盞燈在工作檯上擺了兩天。</span></p>
+<section hidden data-ch="12-第十二章"><h2>第十二章　墜星</h2><p class="meta">原稿 5,525 字　直白版 7,194 字（+30%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-10cca0c140-0">那盞燈在工作檯上擺了兩天。</span></p>
 <p><span class="s" data-a="orig-bbf10e0c19-0">這兩天沒人來敲修理鋪的門，沒人拿東西來修，也沒人拿刀來磨。</span><span class="s" data-a="orig-7dcefc1017-0">只有抱孩子的女人來過一趟，來拿架子上那台收音機。</span><span class="s" data-a="orig-0ea9fae1bd-0">她站在門外伸長了手接過去，一步也不肯踏進來，既沒轉開來試，也沒問要多少錢。</span></p>
 <p><span class="s" data-a="orig-ccf10f7a52-0">「修好了。」</span><span class="s" data-a="orig-22cdb36428-0">阿塔娜西婭說。</span></p>
 <p><span class="s" data-a="orig-74b48bbe70-0">女人已經走了。</span></p>
@@ -5940,7 +5942,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-d4fbab02ae-0">遠處，電梯站那邊的警報響了起來，聲音嘶啞，慢了半拍，和那一夜一樣。</span><span class="s" data-a="new-691ccf7720-0">高塔上的探照燈一盞一盞地亮了。</span></p>
 <p><span class="s" data-a="new-d2210da89a-0">阿塔娜西婭抬頭望著它們。</span></p>
 <p><span class="s" data-a="new-c300370184-0">那一夜，她不知道這些燈在找什麼。</span><span class="s" data-a="new-1853f99d94-0">這一次，她不用問了，它們找的是她。</span></p></div></div></section>
-<section id="c14" data-ch="13-第十三章"><h2>第十三章　回不了家</h2><p class="meta">原稿 5,881 字　直白版 8,407 字（+43%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-44f1557bb2-0">凱爾睡了一整夜，又睡了一個上午。</span></p>
+<section hidden data-ch="13-第十三章"><h2>第十三章　回不了家</h2><p class="meta">原稿 5,881 字　直白版 8,367 字（+42%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-44f1557bb2-0">凱爾睡了一整夜，又睡了一個上午。</span></p>
 <p><span class="s" data-a="orig-7df400ad80-0">他是自己走回修理鋪的，走到門邊，就靠著門框坐了下去，說了一句「沒事」，之後就再也沒開口，跟上一次一樣。</span></p>
 <p><span class="s" data-a="orig-20df00630a-0">這一次，阿塔娜西婭沒有碰他。</span></p>
 <p><span class="s" data-a="orig-d85acfd325-0">她把他的外衣捲起來墊在他頭底下，自己坐到行軍床上，兩隻手放在膝蓋上，離他三步遠。</span><span class="s" data-a="orig-ccb1a648c1-0">她的左手腕空了，只剩手環留下的那一圈紅印，過了一夜，已經變暗了。</span></p>
@@ -6029,7 +6031,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-a55fc21bc8-0">皮普從牆邊冒了出來。</span><span class="s" data-a="new-ff074c03df-0">他是這一帶替人跑腿的孩子，哪裡有事都找得到他。</span></p>
 <p><span class="s" data-a="new-c11a3853bb-0">「拿去給格雷爺爺。」</span><span class="s" data-a="new-f0113528b0-0">瑪姬把那張票摺了兩摺，塞進他手裡，「跑快一點，路上誰叫你都別停。」</span></p>
 <p><span class="s" data-a="new-f7c1dd8d0d-0">皮普一溜煙就不見了。</span></p>
-<p><span class="s" data-a="new-30030a8fdd-0">格雷是商盟的首領。</span><span class="s" data-a="new-cdd0691fe3-0">商盟是下層的黑市，什麼都買、什麼都賣，下層的人連天樞衛都不太怕，卻沒有人敢動商盟的貨。</span></p>
+<p><span class="s" data-a="new-ead2ddb190-0">格雷是商盟的首領，下層沒有人敢動他的貨。</span></p>
 <p><span class="s" data-a="new-0d926e3a2c-0">阿塔娜西婭從牆縫前面退開，心裡亂成一團。</span></p>
 <p><span class="s" data-a="new-7f5ce7c791-0">她想起第一張票，是瑪姬塞進她手裡的，還說第一張不收錢。</span><span class="s" data-a="new-c5e1b54f79-0">她也想起前幾天，整條街的人堵在修理鋪門口要趕她走，是這個人張開兩隻手，站在門前面，擋著二三十個人。</span></p>
 <p><span class="s" data-a="new-351859f54a-0">可是她也想起另一件事。</span><span class="s" data-a="new-6fe1ab2dde-0">她剛來的時候，她那一截鏈子，就是包了三層油紙，從這個人的圍裙口袋裡送到格雷桌上的。</span></p>
@@ -6169,7 +6171,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-e046c9df74-0">「今天來的那兩個是懶的。」</span><span class="s" data-a="new-07dea952ac-0">瑪姬說，「明天來的就不一定了。</span><span class="s" data-a="new-8278c88f4e-0">他們要是挨家挨戶問，總會有人講。</span><span class="s" data-a="new-5935311504-0">我堵得住自己這張嘴，可堵不住整條巷子。」</span></p>
 <p><span class="s" data-a="new-4bd18aa79b-0">她看了阿塔娜西婭一眼，又很快轉開。</span></p>
 <p><span class="s" data-a="new-5f00ccf857-0">「就算漢娜不講，也會有別人講。」</span></p>
-<p><span class="s" data-a="new-2f1063af6b-0">漢娜是托比的娘。</span><span class="s" data-a="new-0d4bad8747-0">前幾天整條街堵在修理鋪門口，當著所有人指著阿塔娜西婭說她是掃把星的，就有漢娜一個。</span></p>
+<p><span class="s" data-a="new-0d4bad8747-0">前幾天整條街堵在修理鋪門口，當著所有人指著阿塔娜西婭說她是掃把星的，就有漢娜一個。</span></p>
 <p><span class="s" data-a="new-98cd9ece98-0">「要去哪裡？」</span><span class="s" data-a="new-29962a209f-0">凱爾問。</span></p>
 <p><span class="s" data-a="new-ea72e078be-0">「先出聚落，找個地方窩兩天。</span><span class="s" data-a="new-b5abe27819-0">等風頭往東邊過去了，會有人去帶你們。」</span><span class="s" data-a="new-d76e92f457-0">瑪姬從圍裙裡掏出一個布包，塞到他胸口，「票、餅，還有一個罐頭。</span><span class="s" data-a="new-0ae8766c47-0">別問我罐頭是哪裡來的。」</span></p>
 <p><span class="s" data-a="new-c6095c5e2b-0">凱爾低頭看著那個布包。</span><span class="s" data-a="new-d5c853a97c-0">罐頭在下層是很貴的東西。</span></p>
@@ -6367,7 +6369,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-b821b00425-0">她沒有回頭。</span></p>
 <p><span class="s" data-a="new-809ddb864d-0">她在這個世界上記得的第一樣東西，是一碗湯，和一扇要用肩膀才頂得開的門。</span></p>
 <p><span class="s" data-a="new-7b32941293-0">現在那扇門在她後面了。</span><span class="s" data-a="new-5d37caf74f-0">她沒有家了。</span></p></div></div></section>
-<section id="c15" data-ch="14-第十四章"><h2>第十四章　上層的紅光</h2><p class="meta">原稿 5,035 字　直白版 6,852 字（+36%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-65fd3bc409-0">沐恩城沒有夜。</span></p>
+<section hidden data-ch="14-第十四章"><h2>第十四章　上層的紅光</h2><p class="meta">原稿 5,035 字　直白版 6,852 字（+36%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-65fd3bc409-0">沐恩城沒有夜。</span></p>
 <p><span class="s" data-a="orig-b42337ccc9-0">聖燈永遠是白的，掛在天上同一個地方，不升也不落。</span><span class="s" data-a="orig-f4e796b808-0">城裡的人照著鐘聲過日子，鐘敲到某一下，家家戶戶就把厚簾子拉上，把簾子後面那幾個鐘頭叫做夜。</span></p>
 <p><span class="s" data-a="orig-a452eb2fcc-0">鐘是城裡自己敲的，不跟灰層底下對時。</span><span class="s" data-a="orig-f2dfe8717d-0">這裡拉上簾子的時候，下面公共區的燈都還亮著，那裡是下午，街上還有人在走。</span></p>
 <p><span class="s" data-a="orig-98260f8d34-0">夜鐘敲第三下的時候，亞倫·法蘭克還在主台。</span></p>
@@ -6726,7 +6728,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-bd3d770f2d-0">走到第一個巷口，他把紙攤開，用掌根壓平四個角，貼在鐵皮牆上。</span></p>
 <p><span class="s" data-a="new-726731966b-0">災星未歸天，恩典不復降。</span></p>
 <p><span class="s" data-a="new-4fd196a06a-0">他搖了一下鈴。</span></p></div></div></section>
-<section id="c16" data-ch="15-第十五章"><h2>第十五章　空掉的修理鋪</h2><p class="meta">原稿 6,695 字　直白版 8,170 字（+22%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-73eebf15b0-0">座標上寫的是開採場東側。</span></p>
+<section hidden data-ch="15-第十五章"><h2>第十五章　空掉的修理鋪</h2><p class="meta">原稿 6,695 字　直白版 8,170 字（+22%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-73eebf15b0-0">座標上寫的是開採場東側。</span></p>
 <p><span class="s" data-a="orig-02922b9426-0">菲德里斯·沃德帶著四十個人，在那裡翻了一天一夜。</span><span class="s" data-a="orig-59e47fb70b-0">翻倒的貨架、停掉的鑽機、被撕開的貨櫃，全都翻過了一遍。</span><span class="s" data-a="orig-381fcc3e64-0">偵測桿上的環一直轉得不快也不慢，轉得他心裡越來越涼。</span></p>
 <p><span class="s" data-a="orig-a7e45e495b-0">什麼都沒有。</span></p>
 <p><span class="s" data-a="orig-b47c133a62-0">「再擴大一圈吧。」</span><span class="s" data-a="orig-ef9040c31a-0">副隊說，「座標是執政官親自給的，不會錯的。」</span></p>
@@ -7171,7 +7173,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-7d7475e230-0">他又一次沒有看那個人。</span></p>
 <p><span class="s" data-a="new-d0014430e9-0">菲德里斯不知道再找到他的時候，自己第一句話要說什麼。</span><span class="s" data-a="new-4f8feec83d-0">他只知道，那會是他親自去說，不是四十個人，也不是一張紙。</span></p>
 <p><span class="s" data-a="new-b54921f60c-0">這一次，他會看著他。</span></p></div></div></section>
-<section id="c17" data-ch="16-第十六章"><h2>第十六章　共鳴刃</h2><p class="meta">原稿 5,054 字　直白版 7,467 字（+48%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ac3d25119a-0">商盟的鍛造間在黑市的底下，要先走過格雷那個只點一盞燈的角落，掀開一塊厚得像門板的皮簾，再往下走二十幾級鐵梯。</span></p>
+<section hidden data-ch="16-第十六章"><h2>第十六章　共鳴刃</h2><p class="meta">原稿 5,054 字　直白版 7,467 字（+48%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ac3d25119a-0">商盟的鍛造間在黑市的底下，要先走過格雷那個只點一盞燈的角落，掀開一塊厚得像門板的皮簾，再往下走二十幾級鐵梯。</span></p>
 <p><span class="s" data-a="orig-6ad141f502-0">越往下越熱。</span><span class="s" data-a="orig-ff9bd65e89-0">空氣裡有一股燒過的金屬味，又乾又嗆，聞久了連舌頭都會發苦。</span></p>
 <p><span class="s" data-a="orig-f758fc3edc-0">爐子是嵌在牆裡的，裡面看不到火苗，只有一堆紅得發暗的石頭一塊疊著一塊。</span><span class="s" data-a="orig-fb8d49ca51-0">那些石頭既不冒煙，也不見變小，就這麼一直熱著。</span></p>
 <p><span class="s" data-a="orig-236cd18a17-0">「燼石。」</span><span class="s" data-a="orig-df83bc5590-0">凱爾說，「它燒完以前是不會停的，別靠太近。」</span></p>
@@ -7531,7 +7533,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-af833b3dfe-0">他沒有說好不好，也沒有說找不到怎麼辦，只是把她的話照樣說了一遍。</span><span class="s" data-a="new-8e28a22488-0">對凱爾來說，這就是答應了。</span></p>
 <p><span class="s" data-a="new-a93e1fedf4-0">她點點頭，躺了下來。</span><span class="s" data-a="new-5475810184-0">盒子收在他懷裡，那截鏈子還在。</span></p>
 <p><span class="s" data-a="new-21277fabdc-0">她把袖子裡那支起子握在胸口，那是托比借走、一直沒來得及還的那一支。</span><span class="s" data-a="new-72fa91bf05-0">肩背上不那麼痛了。</span></p></div></div></section>
-<section id="c18" data-ch="17-第十七章"><h2>第十七章　艾菈</h2><p class="meta">原稿 5,988 字　直白版 7,977 字（+33%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-168f23bbbf-0">沒有窗的屋子裡分不出白天和晚上，阿塔娜西婭只能靠鐘聲數日子。</span><span class="s" data-a="orig-18491460fb-0">換班的鐘、熄燈的鐘，隔著好幾層鐵皮傳到這裡，只剩一點悶響。</span><span class="s" data-a="orig-2de81cbd6b-0">她已經數到第六天了。</span></p>
+<section hidden data-ch="17-第十七章"><h2>第十七章　艾菈</h2><p class="meta">原稿 5,988 字　直白版 7,977 字（+33%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-168f23bbbf-0">沒有窗的屋子裡分不出白天和晚上，阿塔娜西婭只能靠鐘聲數日子。</span><span class="s" data-a="orig-18491460fb-0">換班的鐘、熄燈的鐘，隔著好幾層鐵皮傳到這裡，只剩一點悶響。</span><span class="s" data-a="orig-2de81cbd6b-0">她已經數到第六天了。</span></p>
 <p><span class="s" data-a="orig-ce1ed68271-0">手環的事，兩個人還在吵。</span><span class="s" data-a="orig-fac0dd51c0-0">苔一個晚上就黑一片，苔吸不完的，還是要過他的手。</span><span class="s" data-a="orig-8442bcc06c-0">凱爾每接完一次，就把螺絲盒從懷裡拿出來，放在兩個人中間，什麼也不說。</span><span class="s" data-a="orig-352bbb0646-0">她每次都把盒子推回去，他再收回懷裡。</span><span class="s" data-a="orig-76fc24b705-0">牆外面就是黑市，連吵都只能吵得很小聲。</span></p>
 <p><span class="s" data-a="orig-ff9cb6551f-0">她的手臂還是那麼暗，他手肘上那條線倒是沒再動過，她每天早上照樣拿繩子去比。</span><span class="s" data-a="orig-c10d609d6c-0">除了這個，沒有一件事是好的。</span></p>
 <p><span class="s" data-a="orig-3d8370271f-0">皮普每天來送一次吃的：一塊缺了邊的糧磚，一壺水，還有一片燈苔。</span><span class="s" data-a="orig-e7189990a6-0">他總是把東西放在門裡面的地上，轉身就走。</span><span class="s" data-a="orig-73e8c88928-0">有一次阿塔娜西婭叫住他，問他娘那裡夠不夠吃。</span></p>
@@ -7898,7 +7900,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-d032fa2ce7-0">他看著她，看了一會兒，把肩上的布包往上提了提。</span></p>
 <p><span class="s" data-a="new-a681efd884-1">「跟緊。」</span><span class="s" data-a="new-7dc2bd18df-0">他說。</span></p>
 <p><span class="s" data-a="new-22d49486b3-0">這一次，是他跟著她。</span></p></div></div></section>
-<section id="c19" data-ch="18-第十八章"><h2>第十八章　回來梳</h2><p class="meta">原稿 3,362 字　直白版 4,964 字（+48%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-247969da3f-0">隔天皮普送糧來的時候，阿塔娜西婭跟他說，今天熄燈以後，他們就要走了。</span></p>
+<section hidden data-ch="18-第十八章"><h2>第十八章　回來梳</h2><p class="meta">原稿 3,362 字　直白版 4,964 字（+48%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-247969da3f-0">隔天皮普送糧來的時候，阿塔娜西婭跟他說，今天熄燈以後，他們就要走了。</span></p>
 <p><span class="s" data-a="orig-6aa623eaf7-0">皮普背對著她，在門口站住。</span><span class="s" data-a="orig-66f8920c6f-0">她等著他問要去哪裡，他卻一句也沒問，站了一會兒，就帶上門走了。</span></p>
 <p><span class="s" data-a="orig-4f2c5f153a-0">熄燈的鐘已經敲過好一陣子，凱爾把要帶的東西收成一捆，其實也沒多少：刃包好了靠在牆邊，工具袋繫在腰上。</span><span class="s" data-a="orig-dd1d583fff-0">他坐下來，過了一會兒又站起來，把袋口的繩子解開重綁。</span></p>
 <p><span class="s" data-a="orig-a05bda6b53-0">阿塔娜西婭的肩背從熄燈前就開始痛。</span><span class="s" data-a="orig-cd1161a91f-0">今天的苔還沒換，背上那片燙已經漫到紋路邊上，紋路的邊開始發亮了。</span><span class="s" data-a="orig-625bfb00a9-0">凱爾在她旁邊綁袋口，昨晚接完的那隻右手，隔著手套還在發燙。</span><span class="s" data-a="orig-9388887ff6-0">她把身子往另一邊挪開一點，一聲不出。</span></p>
@@ -8126,7 +8128,7 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-715fc8382a-0">「走得到嗎？」</span><span class="s" data-a="new-1bd6a7782f-0">阿塔娜西婭問。</span></p>
 <p><span class="s" data-a="new-9401e105a0-0">「換班鐘還沒響。」</span></p>
 <p><span class="s" data-a="new-42aba05c1f-0">阿塔娜西婭把帽兜拉起來，跨過門邊那一片灰，腳抬得比平常高，怕踩壞地上那兩個字。</span><span class="s" data-a="new-53c465ff0b-0">左邊口袋裡的布袋跟著晃出去，沉沉地撞在腿上。</span></p></div></div></section>
-<section id="c20" data-ch="19-第十九章"><h2>第十九章　安置點</h2><p class="meta">原稿 6,230 字　直白版 8,355 字（+34%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ed81e81e7d-0">艾菈走路沒有聲音。</span><span class="s" data-a="orig-a3f5c48a5a-0">她走在最前面，不回頭，也不等人。</span><span class="s" data-a="orig-2eecb99dbd-0">熄燈以後的下層一片漆黑，她不點燈，卻一步都沒踩空。</span></p>
+<section hidden data-ch="19-第十九章"><h2>第十九章　安置點</h2><p class="meta">原稿 6,230 字　直白版 8,355 字（+34%）</p><div class="row head"><div class="col orig">原稿</div><div class="col new">直白版</div></div><div class="scene">場景 1</div><div class="row"><div class="col orig"><p><span class="s" data-a="orig-ed81e81e7d-0">艾菈走路沒有聲音。</span><span class="s" data-a="orig-a3f5c48a5a-0">她走在最前面，不回頭，也不等人。</span><span class="s" data-a="orig-2eecb99dbd-0">熄燈以後的下層一片漆黑，她不點燈，卻一步都沒踩空。</span></p>
 <p><span class="s" data-a="orig-6eba76c7b8-0">阿塔娜西婭跟在她後面，凱爾跟在阿塔娜西婭後面，三個人排成一條線，貼著聚落的邊緣往外走。</span></p>
 <p><span class="s" data-a="orig-284beedc0f-0">走過最後一排鐵皮屋的時候，阿塔娜西婭回了一次頭，卻什麼都看不見。</span><span class="s" data-a="orig-e9787a74ad-0">巷子、攤子，還有那扇要用肩膀頂才開得了的門，全都沉在黑暗裡。</span><span class="s" data-a="orig-e950990f3c-0">只有很遠的地方亮著一點灰藍色的光，小小的，不知道是誰家的窗。</span></p>
 <p><span class="s" data-a="orig-9b4dd485b9-0">她看了一眼，就轉回來繼續走。</span></p>
@@ -8569,8 +8571,22 @@ body.only-new .new{border:0;padding:0}
 <p><span class="s" data-a="new-9a9e971a52-0">她挪到牆邊靠著坐好，離他一步遠。</span><span class="s" data-a="new-9c3228b47d-0">袖子裡，托比那支起子貼著她的手臂。</span></p>
 <p><span class="s" data-a="new-3dee12afc6-0">她把手掌貼在地上，聽了一會兒底下那些睡不著的聲音，然後閉上眼睛。</span></p>
 <p><span class="s" data-a="new-ebaf6e585a-0">明天，她要自己走出去。</span></p></div></div></section></main>
+<nav class="foot"><button data-go="-1">上一章</button><button data-go="1">下一章</button></nav>
 <div id="sheet"></div>
 <script>
+const secs=[...document.querySelectorAll('section')], pick=document.getElementById('ch');
+function showCh(ch,top=true){
+ let i=secs.findIndex(s=>s.dataset.ch===ch); if(i<0)i=0;
+ secs.forEach((s,j)=>s.hidden=j!==i); pick.value=secs[i].dataset.ch;
+ document.querySelectorAll('[data-go]').forEach(b=>{b.disabled=!secs[i+ +b.dataset.go]});
+ localStorage.setItem('tianshi-cmp-ch',secs[i].dataset.ch);
+ history.replaceState(null,'','#'+encodeURIComponent(secs[i].dataset.ch));
+ if(top)scrollTo(0,0);
+}
+pick.onchange=()=>showCh(pick.value);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showCh(secs[secs.findIndex(s=>!s.hidden)+ +b.dataset.go].dataset.ch));
+addEventListener('hashchange',()=>showCh(decodeURIComponent(location.hash.slice(1))));
+showCh(decodeURIComponent(location.hash.slice(1))||localStorage.getItem('tianshi-cmp-ch'),false);
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{
  document.body.classList.remove('only-orig','only-new');
  if(b.dataset.m)document.body.classList.add(b.dataset.m);
@@ -8659,7 +8675,7 @@ function overview(onlyOpen=true){
   bindTools(()=>overview(onlyOpen));
   sheet.querySelectorAll('.item .q').forEach(q=>q.onclick=()=>{
     const it=q.closest('.item'), el=spanOf(it.dataset.ch,it.dataset.a); if(!el)return;
-    closeSheet(); el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1700);
+    closeSheet(); showCh(it.dataset.ch,false); el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1700);
   });
 }
 function login(msg=''){
