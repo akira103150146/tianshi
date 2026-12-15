@@ -8,11 +8,11 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Noto Serif TC","PMingLiU",serif}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
 header strong{margin-right:auto;font-family:sans-serif;font-size:15px}
-button{font:14px sans-serif;padding:.3rem .7rem;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}
+button{font:14px sans-serif;padding:.3rem .7rem;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink);white-space:nowrap}
 button.on{background:var(--ink);color:#fff}
 button.primary{background:var(--b);color:#fff;border-color:var(--b)}
 nav{padding:.6rem 1rem;display:flex;justify-content:center;gap:.5rem}
-nav select{font:15px sans-serif;padding:.3rem;max-width:60vw;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+nav select{min-width:0;font:15px sans-serif;padding:.3rem;max-width:60vw;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
 nav.foot{padding-bottom:5rem}
 button:disabled{opacity:.35;cursor:default}
 main{max-width:1400px;margin:0 auto;padding:0 1rem 1rem}
@@ -30,6 +30,7 @@ body.only-orig .new,body.only-new .orig{display:none}
 body.only-orig .row,body.only-new .row{grid-template-columns:1fr;max-width:42em;margin:0 auto}
 body.only-new .new{border:0;padding:0}
 @media (max-width:800px){.row{grid-template-columns:1fr}.new{border-left:0;border-top:3px solid #c9d6e3;padding:1rem 0 0}}
+@media (max-width:800px){header strong{display:none}header{padding:.4rem .6rem;gap:.4rem}header button{font-size:13px;padding:.3rem .55rem}}
 /* 審稿 */
 .review .s{cursor:pointer;border-radius:3px}
 .review .s:hover{background:#efe6d3}
@@ -43,35 +44,59 @@ body.only-new .new{border:0;padding:0}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;max-height:70vh;overflow:auto;background:var(--panel);border-top:2px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:1rem;font:15px/1.7 sans-serif;display:none}
 #sheet.open{display:block}
 @media (min-width:900px){#sheet{left:auto;right:1rem;bottom:1rem;width:440px;border:2px solid var(--line);border-radius:8px;max-height:80vh}#sheet.left{left:1rem;right:auto}}
-#sheet .x{float:right}
-#sheet blockquote{margin:.3rem 0 .8rem;padding:.4rem .7rem;border-left:3px solid var(--a);background:#f4eee2;font-family:"Noto Serif TC",serif}
-#sheet .side{font-size:12px;color:var(--muted)}
-.c{border-top:1px solid var(--line);padding:.5rem 0}
-.c .who{font-weight:bold}.c .when{color:var(--muted);font-size:12px;margin-left:.4rem}
-.c .body{white-space:pre-wrap;margin:.2rem 0}
-.c.done .body{color:var(--muted)}
-.c .tag{font-size:12px;color:#6b9a6b;margin-left:.4rem}
-.c .tools button{font-size:12px;padding:.1rem .5rem;margin-right:.3rem}
-#sheet textarea,#sheet input{width:100%;font:15px sans-serif;padding:.4rem;border:1px solid var(--line);border-radius:4px;margin:.2rem 0 .5rem}
-#sheet textarea{min-height:6em}
+#sheet .x{position:sticky;top:0;float:right;width:2rem;height:2rem;padding:0;border:0;border-radius:50%;background:#efe8da;color:#6b6255;font-size:15px;line-height:2rem;z-index:1}
+#sheet .x:hover{background:#e3d9c5}
+#sheet h3{margin:0 0 .6rem;font:bold 16px/2rem sans-serif}
+#sheet blockquote{margin:.3rem 0 .9rem;padding:.1rem 0 .1rem .8rem;border-left:3px solid #c9a95a;font:16px/1.8 "Noto Serif TC",serif}
+#sheet .side{font-size:12px;color:var(--muted);line-height:2rem}
 #sheet label{font-size:13px;color:var(--muted)}
+#sheet textarea,#sheet input{display:block;width:100%;font:15px/1.6 sans-serif;padding:.5rem .75rem;border:1px solid #d9d0bf;border-radius:8px;margin:.25rem 0 .6rem;background:#fff;color:var(--ink);outline:0;transition:border-color .15s,box-shadow .15s}
+#sheet textarea:focus,#sheet input:focus{border-color:#8fb0cf;box-shadow:0 0 0 3px rgba(43,90,138,.12)}
+#sheet textarea{min-height:6em;resize:vertical}
+#sheet button.primary{border:0;border-radius:99px;padding:.4rem 1.1rem;font-size:14px;background:var(--b)}
+#sheet button.primary:hover{background:#214a73}
 .err{color:#a33;font-size:13px}
-.ov h4{margin:.8rem 0 .2rem;color:var(--a)}
-.ov .item{cursor:pointer;padding:.3rem 0;border-top:1px dotted var(--line)}
-.ov .item:hover{background:#f4eee2}
-.ov .q{font-family:"Noto Serif TC",serif;color:#555;font-size:13px}
-.diff{font-family:"Noto Serif TC",serif;background:#fff;border:1px solid var(--line);border-radius:4px;padding:.4rem .7rem;margin:.4rem 0;white-space:pre-wrap}
-.diff del{background:#f8d9d4;color:#8c2f22;text-decoration:line-through}
-.diff ins{background:#d5ecd3;color:#1f5a2a;text-decoration:none}
-.diff .k{display:block;font:12px sans-serif;color:var(--muted)}
-.c>.tag{float:right;color:#b06a1c}.c.done>.tag{color:#6b9a6b}
-.replies{margin-left:.6rem;padding-left:.8rem;border-left:2px solid var(--line)}
+/* 文字連結式的按鈕 */
+#sheet .lnk{border:0;background:none;padding:.2rem 0;border-radius:0;font:13px sans-serif;color:var(--muted)}
+#sheet .lnk:hover{color:var(--b);text-decoration:underline}
+#sheet .lnk.del:hover{color:#a33}
+/* 分頁 */
+.tabs{display:flex;gap:1.2rem;border-bottom:1px solid var(--line);margin-bottom:.8rem}
+#sheet .tabs button{border:0;background:none;border-radius:0;padding:.4rem 0;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+#sheet .tabs button.on{color:var(--ink);font-weight:bold;border-color:var(--b)}
+.ov h4{margin:1.1rem 0 .5rem;font:bold 13px sans-serif;color:var(--a)}
+/* 討論串卡片 */
+.c{background:#fff;border:1px solid #e6dece;border-radius:12px;margin:0 0 .8rem;overflow:hidden;box-shadow:0 1px 2px rgba(80,60,20,.05)}
+#sheet .go{display:flex;align-items:baseline;gap:.8rem;width:100%;text-align:left;border:0;border-bottom:1px solid #efe8da;border-radius:0;background:#faf6ec;padding:.55rem .9rem;color:#5c5344;font:14px/1.6 "Noto Serif TC",serif}
+#sheet .go:not(:disabled):hover{background:#f3ebd9}
+#sheet .go:disabled{opacity:1;cursor:default}
+.go .q{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.go .to{flex:none;font:12px sans-serif;color:var(--b);white-space:nowrap}
+.go:disabled .to{color:var(--muted)}
+.msgs{padding:.6rem .9rem .2rem}
 .m{padding:.35rem 0}
-.m.fix .who{color:#4c7a4c}
-.mini{font-size:11px;padding:0 .35rem;color:var(--muted)}
-.rbox textarea{min-height:4em!important}
-.jump{font-size:12px;padding:.1rem .5rem;margin:.1rem .3rem .1rem 0}
-.tabs button{margin:.3rem .3rem .3rem 0}
+.m .who{font-weight:bold;font-size:14px}
+.m .when{color:#a39a8a;font-size:12px;margin-left:.45rem}
+.m .del{float:right;opacity:0}
+.m:hover .del,.m .del:focus{opacity:1}
+@media (hover:none){.m .del{opacity:.6}}
+.m .body{white-space:pre-wrap;margin:.1rem 0}
+.state{float:right;font-size:12px;padding:0 .6rem;border-radius:99px;background:#fbe9cf;color:#96591a;line-height:1.7}
+.c.done .state{background:#e1efdf;color:#3f6d3f}
+.replies{border-left:2px solid #eee6d6;margin:.1rem 0 .2rem .1rem;padding-left:.8rem}
+.replies:empty{display:none}
+.m.fix .who{color:#3f6d3f}
+.diff{font:15px/1.8 "Noto Serif TC",serif;background:#fbf9f4;border-radius:8px;padding:.5rem .75rem;margin:.35rem 0;white-space:pre-wrap}
+.diff del{background:#fbe3df;color:#9a3a2c;text-decoration:line-through;text-decoration-color:rgba(154,58,44,.5)}
+.diff ins{background:#dcf0da;color:#1f5a2a;text-decoration:none}
+/* 回覆：平常一行，點了才展開 */
+.rbox{padding:.2rem .9rem .7rem}
+#sheet .rbox textarea{min-height:0;height:2.3rem;margin:0;padding:.35rem .9rem;border-radius:99px;background:#faf7f0;resize:none;overflow:hidden}
+#sheet .rbox.open textarea{height:5.2em;border-radius:10px;background:#fff;resize:vertical;overflow:auto}
+.rbox .act{display:none;align-items:center;gap:.9rem;margin-top:.5rem}
+.rbox.open .act{display:flex}
+.rbox .tip{font-size:12px;color:var(--muted);margin-right:auto}
+.admin{display:flex;gap:1rem;justify-content:flex-end;padding:.25rem .9rem .35rem;border-top:1px solid #f1ebdf}
 .hint{font:13px sans-serif;color:var(--muted);text-align:center;margin:.5rem}
 </style></head>
 <body>
@@ -19019,20 +19044,21 @@ function textOf(el){return [...el.childNodes].filter(n=>n.nodeType===3).map(n=>n
 function when(t){const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 function msgHTML(c){
   const fix=c.resolved_new!=null&&c.resolved_old!=null;
-  return `<div class="m${fix?' fix':''}" data-id="${c.id}"><span class="who">${esc(c.author)}</span><span class="when">${when(c.created_at)}</span>${isAdmin&&c.parent_id?' <button class="mini" data-act="del">刪除</button>':''}
-  ${c.body?`<div class="body">${esc(c.body)}</div>`:''}${fix?`<div class="diff"><span class="k">紅＝刪掉，綠＝新增</span>${diffHTML(c.resolved_old,c.resolved_new)}</div>`:''}</div>`;
+  return `<div class="m${fix?' fix':''}" data-id="${c.id}">${isAdmin&&c.parent_id?'<button class="lnk del" data-act="del">刪除</button>':''}<span class="who">${esc(c.author)}</span><span class="when">${when(c.created_at)}</span>
+  ${c.body?`<div class="body">${esc(c.body)}</div>`:''}${fix?`<div class="diff" title="紅＝刪掉，綠＝新增">${diffHTML(c.resolved_old,c.resolved_new)}</div>`:''}</div>`;
 }
-function cHTML(c){
+function cHTML(c,bar=''){
   const done=c.status==='done';
-  return `<div class="c ${c.status}" data-id="${c.id}"><span class="tag">${done?'已處理':'未處理'}</span>${msgHTML(c)}<div class="replies">${c.items.map(msgHTML).join('')}</div>
-  <div class="tools"><button data-act="reply">回覆</button>${isAdmin?`<button data-act="${done?'open':'done'}">${done?'重新打開':'標已處理'}</button><button data-act="del">刪除整串</button>`:''}</div>
-  <div class="rbox" hidden><textarea placeholder="${done?'對這次修改還有意見嗎？送出後會重新列為未處理':'回覆這則意見……'}"></textarea><button class="primary" data-act="send">送出回覆</button> <span class="err"></span></div></div>`;
+  return `<div class="c ${c.status}" data-id="${c.id}">${bar}<div class="msgs"><span class="state">${done?'已處理':'未處理'}</span>${msgHTML(c)}<div class="replies">${c.items.map(msgHTML).join('')}</div></div>
+  <div class="rbox"><textarea rows="1" placeholder="回覆…" aria-label="回覆"></textarea><div class="act"><span class="tip">${done?'送出後會重新列為未處理':''}</span><span class="err"></span><button class="lnk" data-act="cancel">取消</button><button class="primary" data-act="send">送出</button></div></div>
+  ${isAdmin?`<div class="admin"><button class="lnk" data-act="${done?'open':'done'}">${done?'重新打開':'標為已處理'}</button><button class="lnk del" data-act="del">刪除整串</button></div>`:''}</div>`;
 }
 function closeSheet(){sheet.classList.remove('open');selEl?.classList.remove('sel');selEl=null}
 function bindTools(after){
+  sheet.querySelectorAll('.rbox textarea').forEach(x=>x.onfocus=()=>x.parentNode.classList.add('open'));
   sheet.querySelectorAll('.c [data-act]').forEach(b=>b.onclick=async()=>{
     const card=b.closest('.c'), act=b.dataset.act, box=card.querySelector('.rbox');
-    if(act==='reply'){box.hidden=!box.hidden; if(!box.hidden)box.querySelector('textarea').focus(); return}
+    if(act==='cancel'){box.querySelector('textarea').value='';box.classList.remove('open');return}
     if(act==='send'){
       const body=box.querySelector('textarea').value.trim(); if(!body)return;
       b.disabled=true;
@@ -19056,9 +19082,9 @@ function openFor(el){
   const ch=el.closest('section').dataset.ch, a=el.dataset.a, side=a.startsWith('new')?'直白版':'原稿';
   const title=el.closest('section').querySelector('h2').textContent;
   const list=threads.filter(c=>locate(c)===el);
-  sheet.innerHTML=`<button class="x">關閉</button><div class="side">${esc(title)}・${side}</div>
+  sheet.innerHTML=`<button class="x" aria-label="關閉" title="關閉">✕</button><div class="side">${esc(title)}・${side}</div>
   <blockquote>${esc(textOf(el))}</blockquote>${list.map(cHTML).join('')}
-  ${list.length?'<button id="rv-more">對這一句另外提一則意見</button>':''}<div id="rv-new"${list.length?' hidden':''}>
+  ${list.length?'<button class="lnk" id="rv-more">＋ 對這一句另外提一則意見</button>':''}<div id="rv-new"${list.length?' hidden':''}>
   <label>你的意見</label><textarea id="rv-body" placeholder="哪裡看不懂、哪裡怪、想怎麼改……"></textarea>
   <button class="primary" id="rv-send">送出</button> <span class="err" id="rv-err"></span></div>`;
   sheet.classList.add('open');
@@ -19078,11 +19104,11 @@ function overview(f='open'){
   const list=threads.filter(c=>f==='all'||c.status===f), cnt=s=>threads.filter(c=>c.status===s).length;
   const groups={}; list.forEach(c=>(groups[c.chapter]??=[]).push(c));
   const titles={}; document.querySelectorAll('section').forEach(s=>titles[s.dataset.ch]=s.querySelector('h2').textContent);
-  let h=`<button class="x">關閉</button><b>意見總覽</b><div class="tabs">${[['open',`未處理 ${cnt('open')}`],['done',`已處理 ${cnt('done')}`],['all',`全部 ${threads.length}`]].map(([k,t])=>`<button data-f="${k}" class="${k===f?'on':''}">${t}</button>`).join('')}</div><div class="ov">`;
+  let h=`<button class="x" aria-label="關閉" title="關閉">✕</button><h3>意見總覽</h3><div class="tabs">${[['open',`未處理 ${cnt('open')}`],['done',`已處理 ${cnt('done')}`],['all',`全部 ${threads.length}`]].map(([k,t])=>`<button data-f="${k}" class="${k===f?'on':''}">${t}</button>`).join('')}</div><div class="ov">`;
   for(const ch in groups){
     h+=`<h4>${esc(titles[ch]||ch)}</h4>`;
     groups[ch].forEach(c=>{const el=locate(c), moved=el&&el!==spanOf(c.chapter,c.anchor);
-      h+=`<div class="item" data-i="${c.id}"><div class="q">${c.side==='new'?'直白版':'原稿'}｜${esc(c.quote)}</div>${el?`<button class="jump">${moved?'跳到改過的句子':'跳到這一句'}</button>`:'<span class="side">原句已改動，找不到位置</span>'}${cHTML(c)}</div>`});
+      h+=cHTML(c,`<button class="go"${el?'':' disabled'}><span class="q">${esc(c.quote)}</span><span class="to">${el?(moved?'看改後位置 →':'看原文 →'):'原句已改動'}</span></button>`)});
   }
   if(!list.length)h+='<p>目前沒有意見。</p>';
   sheet.innerHTML=h+'</div>'; dock('new'); sheet.classList.add('open');
@@ -19092,10 +19118,10 @@ function overview(f='open'){
     overview(id&&f==='done'?'open':f);
     if(id)sheet.querySelector(`.c[data-id="${id}"]`)?.scrollIntoView({block:'center'});
   });
-  sheet.querySelectorAll('.item').forEach(it=>it.querySelectorAll('.q,.jump').forEach(x=>x.onclick=()=>jump(threads.find(c=>c.id===+it.dataset.i))));
+  sheet.querySelectorAll('.go').forEach(b=>b.onclick=()=>jump(threads.find(c=>c.id===+b.closest('.c').dataset.id)));
 }
 function login(msg=''){
-  sheet.innerHTML=`<button class="x">關閉</button><b>開始審稿</b>
+  sheet.innerHTML=`<button class="x" aria-label="關閉" title="關閉">✕</button><h3>開始審稿</h3>
   <p style="font-size:13px;color:#777">點任何一句就能留下意見。名字和密碼會記在這台裝置上，下次不用再填。</p>
   <label>你的名字</label><input id="lg-name" value="${esc(LS.get('name'))}">
   <label>看稿密碼</label><input id="lg-pass" type="password" value="${esc(LS.get('pass'))}">
