@@ -33,8 +33,7 @@ section h3{font-size:1rem}
 @keyframes flash{0%,60%{background:#ffd76a}}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;max-height:70vh;overflow:auto;background:var(--panel);border-top:2px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:1rem;font:15px/1.7 sans-serif;display:none}
 #sheet.open{display:block}
-@media (min-width:900px){#sheet{left:auto;right:1rem;bottom:1rem;width:440px;border:2px solid var(--line);border-radius:8px;max-height:80vh}}
-@media (min-width:900px){body.review main{margin-right:max(472px,calc(50% - 22em))}} /* 讓出右邊給意見面板 */
+@media (min-width:900px){#sheet{left:auto;right:1rem;bottom:1rem;width:clamp(300px,calc(50vw - 414px),440px);/* 正文置中，面板只用右邊的空位 */border:2px solid var(--line);border-radius:8px;max-height:80vh}}
 #sheet .x{position:sticky;top:0;float:right;width:2rem;height:2rem;padding:0;border:0;border-radius:50%;background:#efe8da;color:#6b6255;font-size:15px;line-height:2rem;z-index:1}
 #sheet .x:hover{background:#e3d9c5}
 #sheet h3{margin:0 0 .6rem;font:bold 16px/2rem sans-serif}
