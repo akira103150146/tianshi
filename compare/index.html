@@ -88,10 +88,24 @@ section h3{font-size:1rem}
 .rbox .tip{font-size:12px;color:var(--muted);margin-right:auto}
 .admin{display:flex;gap:1rem;justify-content:flex-end;padding:.25rem .9rem .35rem;border-top:1px solid #f1ebdf}
 .hint{font:13px sans-serif;color:var(--muted);text-align:center;margin:.5rem}
+#peek,#rewrite{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 38px #46301329;font:15px/1.65 sans-serif;overflow:auto;overflow-wrap:anywhere}
+#peek{position:fixed;z-index:20;width:min(380px,94vw);max-height:40vh;padding:.8rem 1rem}
+#peek article+article,#rewrite article+article{border-top:1px solid var(--line);margin-top:.6rem;padding-top:.6rem}
+#peek p,#rewrite article p{white-space:pre-wrap;margin:.25rem 0}
+#peek small,#rewrite small{color:var(--muted)}
+#rewrite{width:min(720px,96vw);max-height:92vh;padding:1.25rem}
+#rewrite::backdrop{background:#21190766}
+#rewrite h3{margin:0 0 .6rem}
+#rewrite textarea{width:100%;min-height:9em;resize:vertical;background:white;border:1px solid #c6b99e;border-radius:8px;font:17px/1.8 serif;padding:.75rem}
+#rewrite .notes{max-height:20vh;overflow:auto;margin:.5rem 0;background:var(--bg);padding:.7rem}
+#rewrite footer{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.7rem}
+#rewrite .primary{background:var(--b);color:white}
+#rewrite .diff:empty,.notes:empty{display:none}
+.saved-local{white-space:pre-wrap;border-left:2px solid #669175;padding-left:.6rem}
 </style></head>
 <body>
 <header><strong>天蝕：審稿</strong>
-<span id="rv" hidden><button id="rv-toggle">開始審稿</button> <button id="rv-ov" hidden>意見總覽</button></span>
+<span id="rv" hidden><button id="rv-toggle">開始審稿</button> <button id="rv-ov" hidden>意見總覽</button> <button id="rv-account">登入設定</button></span>
 </header>
 <nav><button data-go="-1">上一章</button><select id="ch" aria-label="選章節"><option value="000-序章-掃把星">序章　掃把星</option>
 <option value="001-偏了">第一章　偏了</option>
@@ -242,7 +256,7 @@ section h3{font-size:1rem}
 <option value="146-兩雙鞋">第一百四十六章　兩雙鞋</option>
 <option value="147-燈">第一百四十七章　燈</option>
 <option value="148-還沒到還的時候">第一百四十八章　還沒到還的時候</option></select><button data-go="1">下一章</button></nav>
-<p class="hint" id="rv-hint" hidden>審稿模式：點任何一句就能留意見；有底色的句子已經有人留過。</p>
+<p class="hint" id="rv-hint" hidden>停在有底色的句子上預覽意見，點選可回覆。作者可在登入設定填入管理密碼後修改正文。</p>
 <main><section hidden data-ch="000-序章-掃把星" data-old="00-序章" data-was=""><h2>序章　掃把星</h2><p><span class="s" data-a="new-5517b63acb-0">六張配給票，是凱爾這個月剩下的全部口糧。</span><span class="s" data-a="new-bdffa0c507-0">在下層，沒有票就沒有飯，現在他的口袋卻是空的。</span></p>
 <p><span class="s" data-a="new-cc36aca31f-0">格雷還欠他一筆押貨的酬勞。</span><span class="s" data-a="new-7230e953a5-0">格雷是黑市裡那個老頭，下層的人說，沒有他買不到的東西，也沒有他不肯賣的東西。</span><span class="s" data-a="new-150f24b8a3-0">這個月剩下的飯，現在只能指望那筆錢了。</span></p>
 <p><span class="s" data-a="new-d1a5845f57-0">凱爾住的這一帶叫無光區，名字一點也沒取錯：這裡沒有天空，頭頂只有一層散不開的灰，像髒玻璃一樣，把上面的光和下面的人隔開。</span><span class="s" data-a="new-8699ea9ee2-0">下層的人說「上頭」，指的就是那層灰再上去、有光的地方。</span></p>
@@ -13382,6 +13396,8 @@ section h3{font-size:1rem}
 <p><span class="s" data-a="new-9f46770d82-0">十九瞪了她一眼，把那幾個字從頭念到尾，一個音都不讓它掉，才把手指往下一行挪。</span></p></section></main>
 <nav class="foot"><button data-go="-1">上一章</button><button data-go="1">下一章</button></nav>
 <div id="sheet"></div>
+<aside hidden id="peek" aria-label="審稿意見預覽"></aside>
+<dialog id="rewrite" aria-labelledby="edit-title"></dialog>
 <script>
 const secs=[...document.querySelectorAll('section')], pick=document.getElementById('ch');
 const nm=c=>c.replace(/^\d{3}-/,''), same=(s,ch)=>nm(s.dataset.ch)===nm(ch)||s.dataset.was===nm(ch); // 插章後章號會往後推，只比章名；was 是改名前的章名
@@ -13413,7 +13429,11 @@ async function rpc(fn,args){
 }
 // 留言記的章可能是現在的檔名，也可能是重編前的舊檔名（一個舊章對到好幾章）
 const secsOf=ch=>secs.filter(s=>same(s,ch)||s.dataset.old===ch);
-const spanOf=(ch,a)=>{for(const s of secsOf(ch)){const el=s.querySelector(`.s[data-a="${CSS.escape(a)}"]`); if(el)return el} return null};
+const priorAnchors={};
+const spanOf=(ch,a)=>{for(const s of secsOf(ch)){
+  const anchor=priorAnchors[s.dataset.ch]?.[a]||a;
+  const el=s.querySelector(`.s[data-a="${CSS.escape(anchor)}"]`); if(el)return el.dataset.redirect?s.querySelector(`.s[data-a="${CSS.escape(el.dataset.redirect)}"]`):el;
+} return null};
 // 討論串現在落在哪一句：從最近一次修改的新位置往回找，都沒有再看原句，最後找改後文字裡還在的那一句。
 function locate(c){
   const fixes=c.items.filter(x=>x.resolved_anchor||x.resolved_new).reverse();
@@ -13449,10 +13469,165 @@ function diffHTML(a,b){
   });
   flush(); return out.join('');
 }
+// 由 build_compare.py 內嵌在審稿頁。資料夾授權僅保留在此分頁。
+let bySentence=new Map(),folder=null,showTimer,hideTimer;
+const peek=$('#peek'),editor=$('#rewrite');
+function hidePeek(){
+  clearTimeout(showTimer);clearTimeout(hideTimer);peek.hidden=true;
+}
+function notes(list){
+  return list.map(c=>`<article><small>${c.status==='done'?'已處理':'未處理'} · ${esc(c.author)}</small><p>${esc(c.body)}</p>${c.items.map(r=>`<small>↳ ${esc(r.author)}</small><p>${esc(r.body)}</p>`).join('')}</article>`).join('');
+}
+function leavePeek(){
+  clearTimeout(showTimer);clearTimeout(hideTimer);hideTimer=setTimeout(hidePeek,200);
+}
+peek.onmouseenter=()=>clearTimeout(hideTimer);
+peek.onmouseleave=leavePeek;
+document.querySelector('main').addEventListener('pointerover',e=>{
+  if(e.pointerType==='touch'||!document.body.classList.contains('review'))return;
+  const span=e.target.closest('.s.has');
+  if(!span||span.contains(e.relatedTarget))return;
+  hidePeek();
+  showTimer=setTimeout(()=>{
+    const list=bySentence.get(span);
+    if(!list?.length||!span.getClientRects().length)return;
+    peek.innerHTML=notes(list)+'<small>點原句開啟討論</small>';
+    peek.hidden=false;peek.scrollTop=0;
+    const left=Math.max(6,Math.min(innerWidth-peek.offsetWidth-6,e.clientX-18));
+    const y=e.clientY+16;
+    peek.style.left=left+'px';
+    peek.style.top=Math.max(6,y+peek.offsetHeight<innerHeight-6?y:e.clientY-peek.offsetHeight-16)+'px';
+  },260);
+});
+document.querySelector('main').addEventListener('pointerout',e=>{
+  const span=e.target.closest('.s.has');
+  if(span&&!span.contains(e.relatedTarget))leavePeek();
+});
+addEventListener('scroll',hidePeek);
+addEventListener('resize',hidePeek);
+addEventListener('keydown',e=>{if(e.key==='Escape')hidePeek()});
+
+const paragraphText=p=>[...p.querySelectorAll('.s')].map(textOf).join('');
+const sourceText=async handle=>new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await (await handle.getFile()).arrayBuffer());
+function sourceRange(src,p){
+  const before=paragraphText(p);
+  const lines=src.split(/\r?\n/);
+  const visible=lines.map((s,i)=>({i,text:s.replace(/<!--.*?-->/g,'').trim()}))
+    .filter(x=>x.text&&!x.text.startsWith('#')&&x.text!=='---');
+  const ps=[...p.closest('section').querySelectorAll('p')];
+  const index=ps.indexOf(p);
+  const pieces=before.split('\n');
+  const matches=visible.filter((row,i)=>pieces.every((s,j)=>visible[i+j]?.text===s));
+  const expected=ps.slice(0,index).reduce((k,q)=>k+paragraphText(q).split('\n').length,0);
+  const aligned=ps.flatMap(q=>paragraphText(q).split('\n'));
+  let row=matches.length===1?matches[0]:null;
+  if(aligned.length===visible.length&&aligned.every((s,i)=>s===visible[i].text))row=visible[expected];
+  if(!row)throw Error('本機段落和網頁不同或有重複，無法安全定位。請核對本機檔案並更新審稿頁。');
+  const start=row.i, end=start+(pieces.length-1)*2;
+  const entries=lines.slice(start,end+1);
+  if(entries.filter((s,i)=>i%2===1).some(s=>s.trim()))throw Error('段落間含有標記，請先核對原檔。');
+  const raw=entries.filter((s,i)=>i%2===0).map(s=>s.trim());
+  if(raw.length!==pieces.length||!raw.every((s,i)=>s.replace(/<!--.*?-->/g,'').trim()===pieces[i]))
+    throw Error('原文位置已改變，未寫入。');
+  const nl=src.includes('\r\n')?'\r\n':'\n';
+  const begin=lines.slice(0,start).reduce((n,s)=>n+s.length+nl.length,0);
+  if(src.replaceAll('\r\n','').includes('\n')&&nl==='\r\n')throw Error('原檔混用換行格式，請先統一。');
+  const prefix=entries[0].match(/^\s*/)[0],suffix=entries.at(-1).match(/\s*$/)[0];
+  return {raw:raw.join('\n'),replace(value){
+    const changed=value.split('\n').join(nl+nl);
+    return src.slice(0,begin)+prefix+changed+suffix+src.slice(begin+entries.join(nl).length);
+  }};
+}
+function updateParagraph(p,value){
+  // 保留既有句子的留言節點，避免文字更新時刪掉留言徽章。
+  const spans=[...p.querySelectorAll('.s')];
+  const old=spans.map(textOf);
+  const next=value.match(/[^。！？]*?(?:[。！？]+[」』）]*|$)/g).filter(Boolean);
+  let a=0,b=0;
+  while(a<old.length&&a<next.length&&old[a]===next[a])a++;
+  while(b<old.length-a&&b<next.length-a&&old.at(-1-b)===next.at(-1-b))b++;
+  if(a+b===old.length){if(a)a--;else if(b)b--}
+  const count=old.length-a-b,mid=next.slice(a,next.length-b);
+  for(let i=0;i<count;i++){
+    const s=spans[a+i];
+    s.textContent=i===count-1?mid.slice(i).join(''):mid[i]||'';
+    s.classList.remove('has','alldone');
+  }
+  const fallback=spans.find(s=>textOf(s));
+  for(const s of spans){
+    if(textOf(s))delete s.dataset.redirect;
+    else s.dataset.redirect=fallback.dataset.a;
+  }
+  p.classList.add('saved-local');paint();
+}
+async function editParagraph(el){
+  if(!isAdmin||!document.body.classList.contains('review'))return;
+  if(!window.showDirectoryPicker){alert('請在電腦版 Chrome 或 Edge 開啟審稿頁，才能直接寫入本機章節。');return}
+  const p=el.closest('p'),name=el.closest('section').dataset.ch+'.md';
+  const btn=$('#rv-edit');btn.disabled=true;
+  try{
+    if(!folder){
+      if(!confirm('請選取小說專案的 chapters 資料夾。儲存會直接更新本機 Markdown，公開網站要等重新發佈才會更新。'))return;
+      const dir=await showDirectoryPicker({mode:'readwrite',id:'tianshi-chapters'});
+      if(dir.name!=='chapters')throw Error('請選取 chapters 資料夾。');
+      folder=dir;
+    }
+    const file=await folder.getFileHandle(name);
+    const src=await sourceText(file),range=sourceRange(src,p);
+    if(!isAdmin||el!==selEl)return;
+    const list=[...p.querySelectorAll('.s')].flatMap(s=>bySentence.get(s)||[]);
+    editor.innerHTML=`<h3 id="edit-title">修改正文</h3><small>${esc(name)} · 本機檔案</small>
+      <div class="notes">${notes(list)}</div>
+      <label for="revise">整段正文</label> <small>換行分段，請保留原有註記</small>
+      <textarea id="revise" rows="6"></textarea>
+      <div class="diff"></div><div role="alert" class="err"></div>
+      <small>儲存後仍可回覆或標記已處理。公開版本待重新發佈。</small>
+      <footer><button id="discard">取消</button><button id="write" class="primary" disabled>儲存到本機正文</button></footer>`;
+    const area=$('#revise'),write=$('#write'),cancel=$('#discard'),err=editor.querySelector('.err');
+    area.value=range.raw;
+    area.oninput=()=>{
+      const changed=area.value!==range.raw;
+      write.disabled=!changed;err.textContent='';
+      editor.querySelector('.diff').innerHTML=!changed?'':area.value.length*range.raw.length<2000000?diffHTML(range.raw,area.value):'段落較長，請核對原文後儲存。';
+    };
+    cancel.onclick=()=>{if(area.value===range.raw||confirm('放棄未儲存的修改？'))editor.close()};
+    editor.oncancel=e=>{e.preventDefault();if(!cancel.disabled)cancel.click()};
+    write.onclick=async()=>{
+      const value=area.value.trim().replace(/\n+/g,'\n');
+      const tags=s=>s.match(/<!--.*?-->/g)||[];
+      const clean=value.replace(/<!--.*?-->/g,'').split('\n').map(s=>s.trim());
+      if(JSON.stringify(tags(value))!==JSON.stringify(tags(range.raw))||clean.some(s=>!s||/^(#|---)|<!--|-->|\*\*/.test(s))){
+        err.textContent='請保留註記，且每段需有正文。不可插入標題、分隔線或格式標記。';return;
+      }
+      write.disabled=cancel.disabled=area.disabled=true;
+      try{
+        if(!isAdmin||!folder)throw Error('請重新登入作者身分。');
+        const target=range.replace(value);
+        const stream=await file.createWritable({mode:'exclusive'});
+        try{
+          if(await sourceText(file)!==src)throw Error('檔案已在其他地方修改，本次未覆寫。請先複製修改內容，再重新開啟。');
+          await stream.write(target);await stream.close();
+        }catch(e){await stream.abort().catch(()=>{});throw e}
+        if(await sourceText(file)!==target)throw Error('寫入後內容不符，請立即檢查本機檔案。');
+        updateParagraph(p,clean.join('\n'));editor.close();openFor(spanOf(name.slice(0,-3),el.dataset.a)||el);
+        $('#rv-saved').textContent='已存回本機，待發佈';
+      }catch(e){err.textContent=e.message;write.disabled=cancel.disabled=area.disabled=false}
+    };
+    editor.showModal();area.focus();
+    const start=area.value.indexOf(textOf(el));
+    if(start>=0)area.setSelectionRange(start,start+textOf(el).length);
+  }catch(e){
+    if(e.name!=='AbortError')alert(e.message);
+    if(e.name==='NotFoundError'||e.name==='NotAllowedError')folder=null;
+  }finally{btn.disabled=false}
+}
+
 function paint(){
+  hidePeek();
   document.querySelectorAll('.s.has').forEach(s=>{s.classList.remove('has','alldone');s.querySelector('.n')?.remove()});
   const by=new Map();
   threads.forEach(c=>{const el=locate(c); if(el)by.set(el,[...(by.get(el)||[]),c])});
+  bySentence=by;
   for(const [el,list] of by){
     el.classList.add('has'); el.classList.toggle('alldone',list.every(c=>c.status==='done'));
     const n=document.createElement('span'); n.className='n'; n.textContent=list.reduce((k,c)=>k+1+c.items.length,0); el.appendChild(n);
@@ -13460,8 +13635,17 @@ function paint(){
   const open=threads.filter(c=>c.status==='open').length;
   $('#rv-ov').textContent=`意見總覽（${open} 未處理／${threads.length}）`;
 }
-async function load(){comments=await rpc('review_list',{p_pass:LS.get('pass'),p_page:CFG.page})||[];
-  threads=comments.filter(c=>!c.parent_id).map(c=>({...c,items:comments.filter(x=>x.parent_id===c.id)}));paint()}
+async function load(){
+  const rows=[], replies=new Map();
+  for(;;){
+    const chunk=await rpc('review_list?order=id.asc&limit=500&offset='+rows.length,{p_pass:LS.get('pass'),p_page:CFG.page})||[];
+    if(!chunk.length)break;
+    if(rows.length&&chunk[0].id<=rows.at(-1).id)throw Error('讀取留言分頁失敗');
+    rows.push(...chunk);
+  }
+  comments=rows;
+  for(const c of rows)if(c.parent_id){if(!replies.has(c.parent_id))replies.set(c.parent_id,[]);replies.get(c.parent_id).push(c)}
+  threads=rows.filter(c=>!c.parent_id).map(c=>({...c,items:replies.get(c.id)||[]}));paint()}
 function textOf(el){return [...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')}
 function when(t){const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 function msgHTML(c){
@@ -13500,18 +13684,20 @@ function bindTools(after){
   });
 }
 function openFor(el){
+  hidePeek();
   selEl?.classList.remove('sel'); selEl=el; el.classList.add('sel');
   const ch=el.closest('section').dataset.ch, a=el.dataset.a;
   const title=el.closest('section').querySelector('h2').textContent;
   const list=threads.filter(c=>locate(c)===el);
   sheet.innerHTML=`<button class="x" aria-label="關閉" title="關閉">✕</button><div class="side">${esc(title)}</div>
-  <blockquote>${esc(textOf(el))}</blockquote>${list.map(cHTML).join('')}
+  <blockquote>${esc(textOf(el))}</blockquote>${isAdmin?'<button id="rv-edit" class="primary">修改正文</button> <small id="rv-saved"></small>':''}${list.map(c=>cHTML(c)).join('')}
   ${list.length?'<button class="lnk" id="rv-more">＋ 對這一句另外提一則意見</button>':''}<div id="rv-new"${list.length?' hidden':''}>
   <label>你的意見</label><textarea id="rv-body" placeholder="哪裡看不懂、哪裡怪、想怎麼改……"></textarea>
   <button class="primary" id="rv-send">送出</button> <span class="err" id="rv-err"></span></div>`;
   sheet.classList.add('open');
   sheet.querySelector('.x').onclick=closeSheet;
   bindTools(()=>openFor(el));
+  if(isAdmin)$('#rv-edit').onclick=()=>editParagraph(el);
   if($('#rv-more'))$('#rv-more').onclick=()=>{$('#rv-more').hidden=true;$('#rv-new').hidden=false;$('#rv-body').focus()};
   $('#rv-send').onclick=async()=>{
     const body=$('#rv-body').value.trim(); if(!body)return;
@@ -13540,7 +13726,10 @@ function overview(f='open'){
     overview(id&&f==='done'?'open':f);
     if(id)sheet.querySelector(`.c[data-id="${id}"]`)?.scrollIntoView({block:'center'});
   });
-  sheet.querySelectorAll('.go').forEach(b=>b.onclick=()=>jump(threads.find(c=>c.id===+b.closest('.c').dataset.id)));
+  sheet.querySelectorAll('.go').forEach(b=>b.onclick=()=>{
+    const c=threads.find(c=>c.id===+b.closest('.c').dataset.id);
+    jump(c);if(isAdmin&&locate(c))openFor(locate(c));
+  });
 }
 function login(msg=''){
   sheet.innerHTML=`<button class="x" aria-label="關閉" title="關閉">✕</button><h3>開始審稿</h3>
@@ -13563,8 +13752,14 @@ async function start(){
   $('#rv-toggle').textContent=isAdmin?'審稿中（作者）':'審稿中'; $('#rv-toggle').classList.add('on');
   closeSheet();
 }
+function stopReview(){
+  hidePeek();closeSheet();isAdmin=false;folder=null;
+  document.body.classList.remove('review');$('#rv-toggle').textContent='開始審稿';$('#rv-toggle').classList.remove('on');
+  $('#rv-hint').hidden=true;$('#rv-ov').hidden=true;
+}
+$('#rv-account').onclick=()=>{stopReview();login()};
 $('#rv-toggle').onclick=()=>{
-  if(document.body.classList.contains('review')){document.body.classList.remove('review');$('#rv-toggle').textContent='開始審稿';$('#rv-toggle').classList.remove('on');$('#rv-hint').hidden=true;closeSheet()}
+  if(document.body.classList.contains('review'))stopReview();
   else if(LS.get('name')&&LS.get('pass'))start().catch(e=>login(e.message)); else login();
 };
 $('#rv-ov').onclick=()=>overview(threads.some(c=>c.status==='open')||!threads.length?'open':'done');
